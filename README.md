@@ -4,14 +4,17 @@
 
 ## 怎么打开
 
-直接用浏览器打开 [prototype/index.html](prototype/index.html) 就行（双击或拖进浏览器）。
+用浏览器打开 [prototype/shell.html](prototype/shell.html)（双击或拖进浏览器）。
 
-首页有三种主题，地址后面加 `?v=1`、`?v=2` 或 `?v=3` 切换，会记住上次的选择。
+`shell.html` 是外层壳，耳机的音乐在它里面播放，所以切换页面时音乐不会断。直接打开其它页面（比如 `works.html`）会自动转到 `shell.html`。
+
+首页有三种主题。打开 `shell.html?p=index.html%3Fv%3D2` 这样的地址即可切换到 2 号主题（`v=1`、`v=2`、`v=3`），会记住上次的选择。
 
 ## 页面
 
 | 页面 | 文件 | 首页入口 |
 | --- | --- | --- |
+| 外层壳（音乐在这里） | `prototype/shell.html` | — |
 | 首页（软木板墙） | `prototype/index.html` | — |
 | 作品档案（列表 / 详情） | `prototype/works.html`、`works.html?id=011` | 拍立得、牛皮纸吊牌 |
 | 关于我 | `prototype/about.html` | 工牌 |
@@ -27,6 +30,7 @@
 home.html, works.html     最早的静态设计稿（只作参考，网站不用它们）
 shot.sh                   截图脚本（无头 Chrome）
 prototype/                网站本体
+  shell.html              外层壳：装着页面的 iframe，并持有音频播放器
   *.html                  各页面，只是个壳，内容由 JS 渲染
   music/                  耳机播放的歌曲（不进仓库，见下文）
   assets/
