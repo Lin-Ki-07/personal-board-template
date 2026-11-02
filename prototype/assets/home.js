@@ -196,10 +196,8 @@ ACT.untear = () => {
 };
 
 /* ---------- 耳机：点一下播放 / 暂停，放完自动下一首 ---------- */
-const player = { audio: new Audio(), i: 0, on: false };
-player.audio.preload = 'none';
-player.audio.volume = Math.min(1, Math.max(0, +(localStorage.getItem('board-volume') ?? 0.6)));
-player.audio.muted = localStorage.getItem('board-muted') === '1';
+const player = { audio: { volume: +(localStorage.getItem('board-volume') ?? 0.6), muted: localStorage.getItem('board-muted') === '1', currentTime: 0 }, i: 0, on: false };
+function musicStateChanged(s) { player.on = s.on; player.i = s.i; player.audio.currentTime = s.time; player.audio.volume = s.volume; player.audio.muted = s.muted; syncPhones(); syncControls(); }
 const VOL_STEPS = 5;
 
 /* 标签里的控制：重播 / 下一首 / 静音 / 音量格 */
@@ -218,12 +216,7 @@ function syncControls() {
   if (ctl) ctl.outerHTML = controls();
 }
 function setVolume(v) {
-  const a = player.audio;
-  a.volume = Math.min(1, Math.max(0, v));
-  a.muted = a.volume === 0;
-  localStorage.setItem('board-volume', a.volume);
-  localStorage.setItem('board-muted', a.muted ? '1' : '0');
-  syncControls();
+  musicSend('volume', Math.min(1, Math.max(0, v)));
 }
 const song = () => PLAYLIST[player.i];
 const npText = () => (player.on || player.audio.currentTime ? t('phones.np') + song().title + ' — ' + L(song().artist) : t('phones.idle'));
@@ -233,25 +226,13 @@ function syncPhones() {
   el.classList.toggle('playing', player.on);
   el.querySelector('.np .txt').textContent = npText();
 }
-function load(i) { player.i = (i + PLAYLIST.length) % PLAYLIST.length; player.audio.src = song().src; }
-function play() {
-  if (!player.audio.src) load(player.i);
-  player.audio.play().catch(() => {});
-}
-player.audio.addEventListener('play', () => { player.on = true; syncPhones(); });
-player.audio.addEventListener('pause', () => { player.on = false; syncPhones(); });
-player.audio.addEventListener('ended', () => { if (PLAYLIST.length > 1) { load(player.i + 1); play(); } });
-player.audio.addEventListener('error', () => { player.on = false; syncPhones(); toast(t('phones.err') + song().src); });
+function play() { musicSend('play'); }
 
-ACT.music = () => { if (!PLAYLIST.length) return; player.on ? player.audio.pause() : play(); };
-ACT.next = () => { load(player.i + 1); play(); };
-ACT.replay = () => { if (!player.audio.src) load(player.i); player.audio.currentTime = 0; play(); };
+ACT.music = () => { if (PLAYLIST.length) musicSend('toggle'); };
+ACT.next = () => musicSend('next');
+ACT.replay = () => musicSend('replay');
 ACT.vol = (el) => setVolume(+el.dataset.v / VOL_STEPS);
-ACT.mute = () => {
-  const a = player.audio;
-  if (a.muted || a.volume === 0) { setVolume(a.volume || 0.6); return; }
-  a.muted = true; localStorage.setItem('board-muted', '1'); syncControls();
-};
+ACT.mute = () => musicSend('mute');
 /* 在耳机上滚轮也能调音量 */
 stage.addEventListener('wheel', (e) => {
   if (!e.target.closest('.phones')) return;
