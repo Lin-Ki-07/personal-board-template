@@ -1,0 +1,113 @@
+/* ============ 作品档案：牛皮纸档案柜（样式源自 ../works.html 设计稿） ============ */
+/* ---------- 大档案夹 ---------- */
+.folder{left:64px;top:156px;width:1472px;height:800px}
+.folder .tabs{position:absolute;left:28px;top:0;display:flex;gap:6px;z-index:2}
+.folder .tab{height:44px;padding:11px 22px 0;border-radius:10px 10px 0 0;background:#b89464;font-family:var(--mono);font-size:14px;font-weight:bold;letter-spacing:1px;color:#3e2f20;
+  transition:transform .2s,background .2s}
+.folder .tab:hover{transform:translateY(-3px);background:#c19d6c}
+.folder .tab small{font-weight:normal;opacity:.65;margin-left:6px}
+.folder .tab.on{background:var(--kraft);height:48px;margin-top:-4px;padding-top:15px;transform:none}
+.folder .tab.on::after{content:"";display:block;height:2px;background:var(--red);margin-top:6px}
+.folder .tab.empty{opacity:.5;pointer-events:none}
+.folder .body{position:absolute;top:44px;left:0;right:0;bottom:0;background:var(--kraft);border-radius:4px 10px 10px 10px;
+  box-shadow:inset 0 0 0 1px rgba(80,50,20,.18), inset 0 -40px 60px -40px rgba(90,55,20,.25)}
+.view{position:absolute;right:26px;top:6px;display:flex;font-family:var(--mono);font-size:12px;border:1.5px solid #5b4630;border-radius:3px;overflow:hidden;z-index:2}
+.view span{padding:7px 12px;white-space:nowrap}
+.view span:not(.on):hover{background:rgba(62,47,32,.12)}
+.view .on{background:#3e2f20;color:#f0e4cc}
+.empty-note{position:absolute;left:0;right:0;top:300px;text-align:center;font-family:var(--hand-cn);font-size:26px;color:#5b4630}
+
+/* ---------- 档案卡 ---------- */
+.file{width:322px;height:310px;transition:transform .35s var(--ease),filter .35s;animation:dealIn .5s var(--ease) backwards}
+@keyframes dealIn{from{opacity:0;transform:translateY(-40px) rotate(calc(var(--r,0deg) * 4))}}
+.file .ftab{position:absolute;left:18px;top:0;width:120px;height:26px;background:var(--manila);border-radius:7px 7px 0 0;
+  font-family:var(--mono);font-size:12px;font-weight:bold;padding:6px 12px;letter-spacing:1px}
+.file .fbody{position:absolute;top:24px;left:0;width:322px;height:286px;background:var(--manila);border-radius:3px 6px 6px 6px;box-shadow:inset 0 0 0 1px rgba(90,60,20,.14)}
+.file .shot{position:absolute;top:44px;left:20px;width:282px;height:168px;background:#ddd;box-shadow:0 0 0 6px #fbf8f1, 2px 4px 6px 6px rgba(0,0,0,.12);
+  filter:saturate(.85);transition:transform .4s var(--ease)}
+.file .shot::after{content:"作品封面";position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;opacity:.8}
+.file .ttl{position:absolute;top:228px;left:20px;right:20px;font-size:19px;font-weight:bold;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file .en{position:absolute;top:256px;left:20px;font-family:var(--mono);font-size:11px;letter-spacing:1px;opacity:.65;white-space:nowrap}
+.file .foot{position:absolute;top:280px;left:20px;right:20px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;
+  border-top:1px dashed rgba(60,40,20,.4);padding-top:7px}
+.file .hint{position:absolute;left:150px;top:-26px;font-family:var(--hand-cn);font-size:19px;color:var(--red);z-index:8;white-space:nowrap;
+  opacity:0;transform:translateX(-8px);transition:.3s}
+.file:hover,.file:focus-visible{transform:translateY(-14px) rotate(-1.5deg);filter:var(--shadow-up);z-index:10}
+.file:hover .shot,.file:focus-visible .shot{transform:translateY(-16px) rotate(-2deg)}
+.file:hover .hint,.file:focus-visible .hint{opacity:1;transform:none}
+
+.pager{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:14px;font-family:var(--mono);font-size:13px;letter-spacing:2px;color:#4b3720}
+.pager span{padding:2px 9px;border-radius:2px}
+.pager span[data-act]:hover{background:rgba(62,47,32,.15)}
+.pager .on{background:#3e2f20;color:#f0e4cc}
+.pager .off{opacity:.3}
+
+/* ---------- 清单视图：一页登记簿 ---------- */
+.ledger{position:absolute;left:66px;right:66px;top:46px;background:#f7f1e3;padding:14px 30px 20px;filter:var(--shadow);
+  animation:dealIn .45s var(--ease) backwards;--r:-.3deg;transform:rotate(var(--r))}
+.lrow{display:grid;grid-template-columns:90px 64px 1fr 260px 90px 110px 120px;align-items:center;height:50px;
+  border-bottom:1px solid rgba(70,100,140,.22);font-family:var(--mono);font-size:13px;padding:0 10px;transition:background .2s}
+.lrow.head{height:40px;font-size:11px;letter-spacing:2px;font-weight:bold;opacity:.6;border-bottom:2px solid rgba(181,70,47,.55)}
+.lrow[data-href]:hover,.lrow[data-href]:focus-visible{background:rgba(217,164,65,.18)}
+.lrow .th{width:48px;height:30px;box-shadow:0 0 0 2px #fff,1px 2px 3px 2px rgba(0,0,0,.12)}
+.lrow b{font-family:var(--sans);font-size:15px}
+.lrow .en{font-size:11px;letter-spacing:1px;opacity:.6}
+.lrow .st{position:relative;font-size:11px;padding:1px 6px;transform:rotate(-6deg);justify-self:start}
+.lrow .go{text-align:right;font-family:var(--hand-cn);font-size:16px;color:var(--red);opacity:0;transition:.2s}
+.lrow:hover .go{opacity:1}
+
+/* ---------- 详情页 ---------- */
+.crumbs{left:0;right:0;top:114px;text-align:center}
+.dossier{left:70px;top:138px;width:1460px;height:830px}
+.cover{position:absolute;left:0;top:30px;width:420px;height:790px;background:var(--kraft);border-radius:10px 3px 3px 10px;
+  box-shadow:inset 0 0 0 1px rgba(80,50,20,.2), inset -14px 0 20px -12px rgba(60,35,10,.35)}
+.cover .ctab{position:absolute;left:30px;top:-30px;min-width:170px;height:32px;background:var(--kraft);border-radius:9px 9px 0 0;white-space:nowrap;
+  font-family:var(--mono);font-size:13px;font-weight:bold;padding:8px 14px;letter-spacing:1px}
+.pcard{position:absolute;left:34px;top:46px;width:352px;background:#f7f1e3;padding:22px 24px 26px;
+  background-image:linear-gradient(transparent 52px,rgba(181,70,47,.55) 52px 54px,transparent 54px),repeating-linear-gradient(transparent 0 33px,rgba(70,100,140,.22) 33px 34px);background-position:0 0,0 54px}
+.pcard h4{font-family:var(--mono);font-size:13px;letter-spacing:3px;height:34px}
+.pcard .row{display:flex;font-family:var(--mono);font-size:13px;height:34px;align-items:center}
+.pcard .row b{width:96px;flex:none;font-weight:bold;opacity:.65;font-size:11px;letter-spacing:1px}
+.pcard .row span{flex:1}
+.pcard .row.cn span{font-family:var(--sans);font-size:14px}
+.pcard a{color:var(--blue)}
+.tagline{position:absolute;left:34px;top:470px;width:352px}
+.chip{display:inline-block;margin:0 8px 10px 0;padding:6px 12px;background:#efe4c8;border:1.5px solid #5b4630;font-family:var(--mono);font-size:12px;border-radius:14px}
+.quote{position:absolute;left:40px;top:600px;width:340px;font-family:var(--hand-cn);font-size:24px;line-height:1.45;color:var(--blue);transform:rotate(-2deg)}
+
+.sheet{position:absolute;left:400px;top:0;width:1060px;height:830px;background:#f8f4ea;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.sheet .scroll{position:absolute;inset:0 0 56px 0;overflow-y:auto;scrollbar-width:none;padding:56px 64px 60px;scroll-behavior:smooth}
+.sheet .scroll::-webkit-scrollbar{display:none}
+.sheet .top{position:relative;height:340px}
+.sheet .kick{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--red);font-weight:bold}
+.sheet h1{margin-top:10px;font-family:var(--serif);font-size:54px;font-weight:normal;letter-spacing:.5px;line-height:1.05;margin-left:-2px}
+.sheet h2{margin-top:14px;font-size:22px;font-weight:normal;letter-spacing:4px}
+.sheet .lede{margin-top:22px;width:380px;font-size:15px;line-height:1.85;color:#4a4038}
+.hero{position:absolute;left:420px;top:2px;width:512px;height:322px;box-shadow:0 0 0 8px #fff,3px 6px 12px 8px rgba(0,0,0,.14);transform:rotate(1.2deg)}
+.sheet .top .tape{left:640px;top:-12px;width:70px;height:22px;transform:rotate(-3deg)}
+.sec{margin-top:60px;font-family:var(--mono);font-size:12px;letter-spacing:3px;font-weight:bold;border-bottom:1.5px solid var(--ink);padding-bottom:6px;
+  display:flex;justify-content:space-between}
+.sec .pg{font-weight:normal;display:flex;gap:10px;align-items:center}
+.sec .pg i{font-style:normal;padding:0 4px;opacity:.55}
+.sec .pg i[data-act]:hover{opacity:1;color:var(--red)}
+.sec .pg i.off{opacity:.18;pointer-events:none}
+.sec .pg em{font-style:normal;opacity:.55}
+.procs{margin:0 -10px;padding:34px 10px 10px;overflow:hidden}
+.track{display:flex;gap:28px;transition:transform .5s var(--ease)}
+.proc{flex:0 0 292px}
+.proc .img{height:176px;box-shadow:0 0 0 6px #fff,2px 4px 8px 6px rgba(0,0,0,.12)}
+.proc .cap{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:1px}
+.proc .cap b{display:block;font-family:var(--sans);font-size:15px;letter-spacing:0;margin-bottom:4px}
+.notes p{margin-top:22px;width:640px;font-size:15px;line-height:1.9;color:#4a4038}
+.eof{margin-top:60px;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:3px;opacity:.45}
+.nav{position:absolute;bottom:0;height:56px;left:0;right:0;border-top:1.5px dashed rgba(60,40,20,.35);display:flex;justify-content:space-between;align-items:center;
+  padding:0 64px;font-family:var(--mono);font-size:13px;letter-spacing:1px;background:#f8f4ea}
+.nav>span{min-width:280px}
+.nav>span:last-child{text-align:right}
+.nav [data-href]:hover b{color:var(--red)}
+.nav b{font-family:var(--sans);font-size:15px;letter-spacing:0;margin:0 8px}
+.nav .mid{opacity:.55;min-width:0}
+.nav .mid:hover{opacity:1}
+.dossier .clipr{left:1290px;top:-18px;transform:rotate(8deg)}
+.dossier{animation:slideIn .55s var(--ease) backwards}
+@keyframes slideIn{from{opacity:0;transform:translateY(30px)}}

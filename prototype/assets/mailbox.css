@@ -1,0 +1,93 @@
+/* ============ 信箱：信纸 + 邮票 + 航空信封 ============ */
+
+/* ---------- 信纸 ---------- */
+.paper{left:120px;top:160px;width:800px;height:800px;--r:-1deg;background:#fbf8f1;padding:56px 70px 0 96px;
+  background-image:linear-gradient(90deg,transparent 72px,rgba(181,70,47,.4) 72px 73.5px,transparent 73.5px),
+    repeating-linear-gradient(transparent 0 39px,rgba(70,100,140,.2) 39px 40px);
+  background-position:0 0,0 138px;background-repeat:no-repeat,repeat-x;background-size:100% 100%,100% calc(100% - 250px);
+  transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .4s .15s;animation:paperIn .55s var(--ease) backwards}
+@keyframes paperIn{from{opacity:0;transform:translateY(30px) rotate(var(--r))}}
+.paper::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(rgba(0,0,0,.06),transparent)}
+.paper.gone{transform:translate(720px,180px) scale(.28) rotate(6deg);opacity:0;pointer-events:none}
+.paper .date{position:absolute;right:70px;top:58px;font-family:var(--mono);font-size:13px;letter-spacing:2px;opacity:.6}
+.paper .dear{font-family:var(--hand-cn);font-size:36px;line-height:60px;color:var(--blue)}
+body.en .paper .dear{font-size:34px}
+.paper textarea{display:block;width:100%;height:440px;margin-top:22px;border:none;outline:none;background:transparent;resize:none;
+  font-family:var(--hand-cn);font-size:24px;line-height:40px;color:#2e2620}
+body.en .paper textarea{font-size:22px}
+.paper textarea::placeholder,.paper input::placeholder{color:rgba(46,38,32,.35)}
+.paper .sign{position:absolute;left:96px;right:70px;bottom:44px;display:flex;flex-direction:column;gap:16px}
+.paper label{display:flex;align-items:center;gap:16px;border-bottom:1.5px dashed rgba(46,38,32,.35);padding-bottom:6px}
+.paper label b{flex:0 0 96px;font-family:var(--mono);font-size:12px;letter-spacing:2px;opacity:.6}
+.paper input{flex:1;border:none;outline:none;background:transparent;font-family:var(--hand-en);font-size:20px;color:#2e2620}
+.paper input.from{font-family:var(--hand-cn);font-size:22px}
+body.en .paper input.from{font-family:var(--hand-en)}
+.paper input.bad{color:var(--red)}
+.paper label:has(input.bad){border-bottom-color:var(--red)}
+.paper:focus-within{filter:var(--shadow-up)}
+
+/* ---------- 邮票（齿孔边） ---------- */
+.stamps-h{left:1000px;top:166px;font-family:var(--mono);font-size:12px;letter-spacing:2px;font-weight:bold;color:#4b3f33}
+.stamps{left:1000px;top:198px;display:flex;gap:18px}
+.stampx{position:relative;width:112px;height:136px;padding:7px;filter:drop-shadow(1px 2px 2px rgba(20,10,0,.3));
+  background:radial-gradient(circle at center,transparent 3px,#fbf7ee 3.6px) -5px -5px/10px 10px;transition:transform .25s var(--ease)}
+.stamps .stampx{cursor:pointer}
+.stamps .stampx:nth-child(odd){transform:rotate(-3deg)}
+.stamps .stampx:nth-child(even){transform:rotate(2deg)}
+.stamps .stampx:hover{transform:translateY(-6px) rotate(0)}
+.stamps .stampx.on{transform:translateY(-10px) rotate(0)}
+.stamps .stampx.on::after{content:"✓";position:absolute;right:-8px;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;
+  font:bold 13px/24px var(--sans);text-align:center;box-shadow:1px 2px 3px rgba(0,0,0,.3)}
+.stampx .art{height:84px;background-color:#ddd;box-shadow:inset 0 0 0 4px #fbf7ee;filter:saturate(.85)}
+.stampx .cap{height:38px;background:#fbf7ee;display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+.stampx .cap b{font-family:var(--mono);font-size:11px;letter-spacing:1px}
+body:not(.en) .stampx .cap b{font-family:var(--sans);font-size:13px}
+.stampx .cap span{font-family:Georgia,serif;font-size:13px;color:var(--red)}
+
+/* ---------- 航空信封 ---------- */
+.envelope{left:990px;top:392px;width:524px;height:300px;--r:2deg;padding:12px;
+  background:repeating-linear-gradient(135deg,#B5462F 0 18px,#f6f0e4 18px 30px,#2E5A88 30px 48px,#f6f0e4 48px 60px);
+  transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .45s .15s}
+.envelope.flown{transform:translate(700px,-260px) rotate(24deg);opacity:0}
+.envelope .in{position:relative;width:100%;height:100%;background:#f6f0e4}
+.envelope .flapline{position:absolute;inset:0;
+  background:linear-gradient(to top right,transparent calc(50% - .5px),rgba(0,0,0,.08) 50%,transparent calc(50% + .5px)) left/50% 56% no-repeat,
+    linear-gradient(to top left,transparent calc(50% - .5px),rgba(0,0,0,.08) 50%,transparent calc(50% + .5px)) right/50% 56% no-repeat}
+.envelope .par{position:absolute;left:20px;top:18px;padding:4px 9px;border:1.5px solid #2E5A88;color:#2E5A88;font-family:var(--mono);font-size:12px;font-weight:bold;letter-spacing:1px}
+.envelope .slot{position:absolute;right:22px;top:16px;transform:rotate(3deg) scale(.82);transform-origin:right top}
+.envelope .slot.stick{animation:stick .4s var(--ease)}
+@keyframes stick{0%{transform:rotate(-8deg) scale(1.05)}100%{transform:rotate(3deg) scale(.82)}}
+.envelope .slot .stampx{filter:drop-shadow(1px 1px 1px rgba(20,10,0,.25))}
+.envelope .pm{position:absolute;right:96px;top:44px;width:92px;height:92px;border:2.5px solid rgba(46,40,60,.55);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-size:11px;line-height:1.35;letter-spacing:1px;color:rgba(46,40,60,.7);
+  transform:rotate(-14deg) scale(1.6);opacity:0;transition:transform .25s cubic-bezier(.5,1.8,.6,1),opacity .15s}
+.envelope.stamped .pm{transform:rotate(-14deg);opacity:1}
+.envelope .to{position:absolute;left:44px;bottom:42px;font-family:var(--hand-en);font-size:22px;color:#2e2620}
+.envelope .to b{font-family:var(--hand-cn);font-size:30px;font-weight:normal;margin-left:6px}
+.envelope .to span{display:block;margin-top:6px;font-family:var(--mono);font-size:13px;letter-spacing:1px;opacity:.65;
+  border-bottom:1px solid rgba(0,0,0,.25);padding-bottom:4px;width:300px}
+
+/* ---------- 寄出 ---------- */
+.send{left:1000px;top:730px;width:504px;height:62px;--r:-.8deg;background:var(--red);color:#fbf1e2;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;font-family:var(--hand-cn);font-size:26px;letter-spacing:3px;
+  transition:transform .25s var(--ease),background .2s,opacity .3s}
+.send:hover,.send:focus-visible{transform:rotate(var(--r)) translateY(-3px);background:#c3523a}
+.send:active{transform:rotate(var(--r)) translateY(1px)}
+.or{left:1000px;top:818px;font-size:14px;color:#4b3f33}
+.mailto{display:inline-block;font-family:var(--mono);font-weight:bold;color:var(--blue);border-bottom:1.5px dotted currentColor;cursor:pointer}
+.mailto:hover{color:var(--red)}
+.local-tip{left:1000px;top:852px;width:500px;font-size:12px;line-height:1.7;color:#5b4630;opacity:.8}
+
+/* ---------- 寄出后的回执卡 ---------- */
+.done{left:240px;top:350px;width:560px;--r:-2deg;background:#f8f3e8;padding:44px 50px 38px;
+  background-image:repeating-linear-gradient(transparent 0 33px,rgba(70,100,140,.2) 33px 34px);background-position:0 100px;
+  opacity:0;transform:rotate(var(--r)) translateY(24px) scale(.96);pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+.done.on{opacity:1;transform:rotate(var(--r));pointer-events:auto}
+.done .tape{left:calc(50% - 40px);top:-12px;width:80px;height:24px;transform:rotate(-3deg)}
+.done h3{font-family:var(--hand-cn);font-size:38px;font-weight:normal;color:var(--red);line-height:56px}
+.done p{margin-top:12px;font-size:15px;line-height:34px;color:#4a4038}
+.done .mailto{margin-top:4px;font-size:18px}
+.done .again{margin-top:26px;display:block;width:fit-content;padding:10px 22px;background:#2e2418;color:#f3ead8;border-radius:3px;font-family:var(--hand-cn);font-size:20px;
+  transition:transform .2s var(--ease)}
+.done .again:hover{transform:translateY(-2px)}
+.is-sent .send{opacity:0;pointer-events:none}

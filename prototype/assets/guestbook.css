@@ -1,0 +1,77 @@
+/* ============ 留言板：软木板 + 便利贴本 ============ */
+.cork-count{right:470px;top:132px}
+
+/* ---------- 软木板 ---------- */
+.cork-frame{left:64px;top:156px;width:1084px;height:810px;padding:18px;border-radius:6px;background:#5a3a22;
+  box-shadow:0 30px 50px -10px rgba(30,15,5,.45),0 6px 12px rgba(30,15,5,.3),inset 0 2px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.35);
+  animation:boardIn .5s var(--ease) backwards}
+@keyframes boardIn{from{opacity:0;transform:translateY(24px)}}
+.cork-frame::before{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
+  background:repeating-linear-gradient(92deg,rgba(255,255,255,.04) 0 3px,rgba(0,0,0,.05) 3px 7px,transparent 7px 13px)}
+.cork{position:relative;width:100%;height:100%;overflow:hidden;background-color:#b98b5a;
+  box-shadow:inset 0 6px 14px rgba(0,0,0,.35),inset 0 -2px 6px rgba(0,0,0,.2);
+  background-image:
+    radial-gradient(circle at 20% 30%,rgba(90,55,25,.35) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 70% 60%,rgba(255,230,190,.25) 0 1.2px,transparent 1.8px),
+    radial-gradient(circle at 45% 80%,rgba(90,55,25,.3) 0 1px,transparent 1.6px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size:9px 9px,13px 13px,7px 7px,220px 220px}
+.cork .notes{position:absolute;inset:0}
+.cork .pager{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:13px;letter-spacing:2px;color:#2e1d0e}
+.cork .pager span{padding:3px 10px;background:#f3ead8;border-radius:2px;box-shadow:1px 2px 3px rgba(0,0,0,.25)}
+.cork .pager span[data-act]:hover{background:#fff}
+.cork .pager .off{opacity:.35}
+.cork .pager em{font-style:normal;padding:3px 10px;background:rgba(243,234,216,.75);border-radius:2px}
+
+/* ---------- 便利贴 ---------- */
+.gnote{width:170px;height:176px;padding:24px 16px 0;font-family:var(--hand-cn);color:#2e2418;
+  transition:transform .3s var(--ease),filter .3s;animation:noteIn .45s var(--ease) backwards}
+@keyframes noteIn{from{opacity:0;transform:rotate(var(--r)) scale(.9)}}
+.gnote::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(transparent,rgba(0,0,0,.06))}
+.gnote:hover{transform:rotate(calc(var(--r) * -.4)) scale(1.06);filter:var(--shadow-up);z-index:20}
+.gnote .txt{font-size:20px;line-height:1.4;height:84px;overflow:hidden;word-break:break-all}
+body.en .gnote .txt{font-size:19px}
+.gnote .who{margin-top:8px;font-family:var(--hand-en);font-size:15px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gnote .date{position:absolute;left:16px;bottom:10px;font-family:var(--mono);font-size:10px;opacity:.5;letter-spacing:1px}
+.gnote.mine .date{opacity:.75;color:var(--red)}
+.gnote .tear{position:absolute;right:8px;top:6px;width:22px;height:22px;border-radius:50%;line-height:20px;text-align:center;font-family:var(--mono);font-size:16px;
+  color:#5a3a22;opacity:0;transition:opacity .2s,background .2s}
+.gnote:hover .tear,.gnote .tear:focus-visible{opacity:.7}
+.gnote .tear:hover{opacity:1;background:rgba(0,0,0,.1)}
+/* 刚钉上去：从右边的本子飞过来落下 */
+.gnote.fresh{animation:pinIn .7s var(--ease) backwards;z-index:15}
+@keyframes pinIn{0%{opacity:0;transform:translate(260px,-60px) rotate(18deg) scale(1.15)}60%{opacity:1}}
+.gnote.torn{transition:transform .35s ease-in,opacity .3s;transform:translateY(60px) rotate(25deg);opacity:0}
+
+/* ---------- 右侧：便利贴本 ---------- */
+.writer{left:1196px;top:180px;width:330px;height:330px;--r:1.5deg}
+.writer .stack i{position:absolute;width:320px;height:320px;background:#cfa94f}
+.writer .stack i:first-child{left:9px;top:9px;background:#bf9a46}
+.writer .stack i:last-child{left:5px;top:5px;background:#dcb65a}
+.writer .sheet{position:absolute;left:0;top:0;width:320px;height:320px;padding:30px 26px 0;transition:background .25s;transform-origin:0 0}
+.writer .sheet::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(transparent,rgba(0,0,0,.07));pointer-events:none}
+.writer .sheet.peel{transition:transform .38s ease-in,opacity .3s .08s;transform:translate(-160px,40px) rotate(-22deg);opacity:0}
+.writer .lbl{font-family:var(--mono);font-size:11px;font-weight:bold;letter-spacing:2px;color:rgba(46,36,24,.6)}
+.writer textarea,.writer input{display:block;width:100%;border:none;outline:none;background:transparent;color:#2e2418;resize:none}
+.writer textarea{margin-top:12px;height:150px;font-family:var(--hand-cn);font-size:26px;line-height:1.4;
+  background-image:repeating-linear-gradient(transparent 0 35.4px,rgba(46,36,24,.14) 35.4px 36.4px)}
+body.en .writer textarea{font-size:24px}
+.writer textarea::placeholder,.writer input::placeholder{color:rgba(46,36,24,.4)}
+.writer .left{text-align:right;font-family:var(--mono);font-size:10px;opacity:.5;margin-top:2px}
+.writer input{margin-top:10px;padding-bottom:4px;border-bottom:1.5px dashed rgba(46,36,24,.35);font-family:var(--hand-en);font-size:18px}
+.writer textarea:focus,.writer input:focus{outline:none}
+.writer:focus-within .sheet{box-shadow:0 0 0 2px rgba(46,90,136,.35)}
+
+.swatches{left:1204px;top:546px;display:flex;gap:14px}
+.swatches span{width:34px;height:34px;border-radius:3px;cursor:pointer;box-shadow:1px 2px 3px rgba(0,0,0,.3);transition:transform .2s var(--ease)}
+.swatches span:hover{transform:translateY(-3px) rotate(-4deg)}
+.swatches span.on{outline:2.5px solid #2e2418;outline-offset:3px}
+
+.pin-btn{left:1196px;top:612px;width:320px;height:58px;--r:-1deg;background:#2e2418;color:#f3ead8;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--hand-cn);font-size:24px;letter-spacing:2px;
+  transition:transform .25s var(--ease),background .2s}
+.pin-btn b{font-size:20px;font-weight:normal}
+.pin-btn:hover,.pin-btn:focus-visible{transform:rotate(var(--r)) translateY(-3px);background:#43331f}
+.pin-btn:active{transform:rotate(var(--r)) translateY(1px)}
+.local-tip{left:1196px;top:700px;width:320px;font-size:12px;line-height:1.7;color:#5b4630;opacity:.8}

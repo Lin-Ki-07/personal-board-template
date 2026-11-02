@@ -1,0 +1,69 @@
+/* ============ 共用：变量 / 舞台缩放 / 通用物件 / 提示 ============ */
+:root{
+  --ink:#2A2420; --paper:#F3EDE2; --red:#B5462F; --mustard:#D9A441; --blue:#2E5A88;
+  --hand-cn:"STXingkai","Xingkai SC","KaiTi","Kaiti SC","STKaiti",serif;
+  --hand-en:"Ink Free","Segoe Script","Bradley Hand","Noteworthy",cursive;
+  --mono:"Courier New","Consolas","Menlo",monospace;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  --serif:Georgia,"STSong","Songti SC",serif;
+  --shadow:drop-shadow(1px 2px 1.5px rgba(20,10,0,.3)) drop-shadow(6px 12px 12px rgba(20,10,0,.26));
+  --shadow-up:drop-shadow(2px 5px 3px rgba(20,10,0,.3)) drop-shadow(14px 26px 22px rgba(20,10,0,.3));
+  --ease:cubic-bezier(.3,1.35,.5,1);
+}
+body.en{--hand-cn:var(--hand-en)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{overflow:hidden;font-family:var(--sans);color:var(--ink);background:var(--bg,#E9E3D8);transition:opacity .25s}
+body.leaving{opacity:0}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:1000px;transform-origin:center;
+  transform:translate(-50%,-50%) scale(var(--s,1))}
+
+.obj{position:absolute;filter:var(--shadow);transform:rotate(var(--r,0deg))}
+.abs{position:absolute}
+
+/* 可点击 / 可悬停的物件 */
+[data-href],[data-act]{cursor:pointer;outline:none}
+.hot{transition:transform .3s var(--ease),filter .3s}
+.hot:hover,.hot:focus-visible{transform:rotate(var(--r,0deg)) translateY(-5px) scale(1.02);filter:var(--shadow-up)}
+:focus-visible{outline:2px dashed var(--blue);outline-offset:4px}
+
+.pin{position:absolute;width:14px;height:14px;border-radius:50%;z-index:5;
+  background:radial-gradient(circle at 35% 30%,#fff8 0 2px,var(--pc,#B5462F) 3px,#0006 9px);box-shadow:2px 3px 3px rgba(0,0,0,.4)}
+.tape{position:absolute;background:rgba(232,220,190,.78);box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:6}
+
+.dymo{background:#151312;color:#f1ece4;font-family:"Arial Black","Impact",sans-serif;font-size:21px;letter-spacing:4px;white-space:nowrap;
+  padding:9px 22px 8px;border-radius:4px;text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.8);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.1),transparent 40%,rgba(0,0,0,.25))}
+
+.stamp{position:absolute;padding:3px 9px;border:2.5px solid var(--red);color:var(--red);font-family:var(--mono);font-weight:bold;font-size:13px;letter-spacing:2px;
+  border-radius:3px;opacity:.82;transform:rotate(-10deg);mix-blend-mode:multiply;z-index:7;white-space:nowrap}
+
+/* 翻牌：切换语言时转一圈 */
+.flipping .face,.flip.flipping{animation:flipY .5s ease-in-out}
+@keyframes flipY{50%{transform:rotateY(90deg)}}
+
+/* ---------- 提示纸条 ---------- */
+.toast{position:absolute;left:50%;bottom:56px;z-index:200;padding:14px 26px 12px;background:#f8f3e8;
+  font-family:var(--hand-cn);font-size:22px;color:var(--ink);white-space:nowrap;filter:var(--shadow);
+  transform:translate(-50%,30px) rotate(-1.5deg);opacity:0;transition:transform .35s var(--ease),opacity .25s;pointer-events:none}
+.toast::before{content:"";position:absolute;left:calc(50% - 35px);top:-11px;width:70px;height:22px;background:rgba(232,220,190,.85);transform:rotate(3deg)}
+.toast.on{opacity:1;transform:translate(-50%,0) rotate(-1.5deg)}
+
+/* ---------- 弹出卡片 ---------- */
+.modal-bg{position:absolute;inset:0;z-index:150;background:rgba(30,18,8,.45);display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .25s}
+.modal-bg.on{opacity:1}
+.modal{position:relative;width:560px;padding:44px 50px 40px;background:#f8f3e8;filter:var(--shadow-up);transform:rotate(-1deg) translateY(20px);
+  transition:transform .35s var(--ease);
+  background-image:repeating-linear-gradient(transparent 0 33px,rgba(70,100,140,.2) 33px 34px);background-position:0 96px}
+.modal-bg.on .modal{transform:rotate(-1deg)}
+.modal .tape{left:calc(50% - 40px);top:-12px;width:80px;height:24px;transform:rotate(-3deg)}
+.modal h3{font-family:var(--mono);font-size:15px;letter-spacing:4px;color:var(--red);margin-bottom:22px}
+.modal li{list-style:none;display:flex;gap:14px;font-size:15px;line-height:34px}
+.modal li b{flex:0 0 120px;font-family:var(--hand-cn);font-size:19px;font-weight:normal;color:var(--blue)}
+.modal .x{position:absolute;right:18px;top:12px;font-family:var(--mono);font-size:20px;opacity:.6}
+.modal .x:hover{opacity:1}
+
+/* 纹理 */
+.noise{position:absolute;inset:0;pointer-events:none}

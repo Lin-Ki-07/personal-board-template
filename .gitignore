@@ -1,0 +1,7 @@
+# 截图（shot.sh 生成的）
+*.png
+
+# 歌曲文件有版权，不进仓库；本地放进 prototype/music/ 即可
+prototype/music/*.mp3
+prototype/music/*.m4a
+prototype/music/*.wav

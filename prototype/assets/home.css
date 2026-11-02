@@ -1,0 +1,239 @@
+/* ============ 首页：软木板墙（样式源自 ../home.html 设计稿） ============ */
+/* ---------- 主题 ---------- */
+body.v1{--wall:#E9E3D8; --frame:#3B2A20; --frameW:26px; --felt:#C9B79C; --peg:#7A4A2E; --hole:rgba(25,12,4,.75);}
+body.v2{--wall:#F4F1EC; --frame:#B08A5E; --frameW:16px; --felt:#E2CFAE; --peg:#E2CFAE; --hole:rgba(70,45,20,.55); --panel:#BDB6AC;}
+body.v3{--wall:#26211D; --frame:#2B1D15; --frameW:28px; --felt:#4E4C38; --peg:#5A3622; --hole:rgba(0,0,0,.8);}
+
+.wall-noise{position:fixed;inset:0;opacity:.35;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.site-mark{position:absolute;font-family:var(--mono);font-size:13px;letter-spacing:3px;opacity:.65}
+body.v3 .site-mark{color:#d8cbb6}
+
+/* ---------- 相框 + 毛毡 ---------- */
+.frame{position:absolute;background:var(--frame);padding:var(--frameW);border-radius:6px;
+  box-shadow:0 30px 50px -10px rgba(30,15,5,.45),0 6px 12px rgba(30,15,5,.3), inset 0 2px 0 rgba(255,255,255,.12), inset 0 -3px 0 rgba(0,0,0,.35);}
+.frame::before{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
+  background:repeating-linear-gradient(92deg,rgba(255,255,255,.04) 0 3px,rgba(0,0,0,.05) 3px 7px,transparent 7px 13px)}
+.felt{position:relative;width:100%;height:100%;background-color:var(--felt);overflow:hidden;
+  box-shadow:inset 0 6px 14px rgba(0,0,0,.35), inset 0 -2px 6px rgba(0,0,0,.2);}
+.felt::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .38 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body.v2 .felt{background-image:radial-gradient(circle,var(--hole) 3.2px,transparent 4.2px);background-size:34px 34px;background-position:17px 17px}
+body.v2 .felt::before{opacity:.35}
+
+.peg{position:absolute;background-color:var(--peg);border-radius:18px;
+  background-image:radial-gradient(circle,var(--hole) 4px,transparent 5px),linear-gradient(160deg,rgba(255,255,255,.08),rgba(0,0,0,.12));
+  background-size:36px 36px,100% 100%;background-position:18px 18px,0 0;
+  box-shadow:6px 10px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18)}
+.panel{position:absolute;background:var(--panel);border-radius:6px;box-shadow:4px 8px 14px rgba(0,0,0,.25), inset 0 0 0 1px rgba(0,0,0,.06)}
+.panel::before{content:"";position:absolute;inset:0;border-radius:6px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.lamp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 75% at 45% 35%,rgba(255,214,150,.22),transparent 60%),radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.45))}
+
+.hook{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e2b5,#a87d3a 55%,#5b3f17);box-shadow:2px 3px 3px rgba(0,0,0,.45);z-index:5}
+
+/* ---------- 标签机胶带 ---------- */
+body.v3 .dymo{background-color:#8f2f22}
+
+/* ---------- 工牌 ---------- */
+.badge{width:200px}
+.badge .hook{left:92px;top:-6px}
+.strap{margin:0 auto;width:26px;height:168px;background:#2f4a3c;border-left:2px solid #24392e;border-right:2px solid #24392e;
+  display:flex;justify-content:center;overflow:hidden}
+body.v3 .strap{background:#8f2f22;border-color:#6e2219}
+.strap span{writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;font-weight:bold;letter-spacing:3px;color:#e8dcc4;white-space:nowrap;padding-top:16px}
+.clip{margin:-2px auto 0;width:30px;height:30px;border-radius:4px 4px 8px 8px;background:linear-gradient(90deg,#7c5a26,#e6c983 45%,#8a6629);position:relative}
+.clip::after{content:"";position:absolute;left:10px;top:22px;width:10px;height:14px;border:3px solid #b8954f;border-top:none;border-radius:0 0 6px 6px}
+.card{margin-top:6px;width:200px;height:286px;background:var(--paper);border-radius:12px;position:relative;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08), inset 0 0 0 7px rgba(255,255,255,.4)}
+.card::after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(125deg,rgba(255,255,255,.5),transparent 35%,transparent 70%,rgba(255,255,255,.18));pointer-events:none}
+.card .band{height:52px;background:var(--mustard);position:relative}
+.card .slot{position:absolute;left:78px;top:10px;width:44px;height:9px;border-radius:5px;background:#5a4630;box-shadow:inset 0 2px 2px rgba(0,0,0,.5)}
+.card .row{position:absolute;top:28px;left:14px;right:14px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;font-weight:bold;letter-spacing:1px}
+.card .photo{position:absolute;top:64px;left:40px;width:120px;height:132px;border-radius:6px;background:linear-gradient(160deg,#d8cdbb,#a8977f);overflow:hidden;box-shadow:inset 0 0 0 3px #fff}
+.card .photo svg{position:absolute;bottom:0;left:0}
+.card .name{position:absolute;top:204px;width:100%;text-align:center;font-size:20px;font-weight:bold;letter-spacing:4px}
+.card .ename{position:absolute;top:231px;width:100%;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:3px;opacity:.7}
+.card .role{position:absolute;top:248px;width:100%;text-align:center;font-family:var(--hand-en);font-size:13px;color:var(--red)}
+.card .barcode{position:absolute;bottom:10px;left:50px;width:100px;height:12px;background:repeating-linear-gradient(90deg,#2a2420 0 2px,transparent 2px 3px,#2a2420 3px 4px,transparent 4px 7px,#2a2420 7px 10px,transparent 10px 11px)}
+.sticker{position:absolute;top:150px;right:16px;width:44px;height:44px;border-radius:50%;background:var(--red);color:#f6e9d3;
+  font-family:var(--mono);font-size:8px;font-weight:bold;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;transform:rotate(14deg);box-shadow:0 0 0 2px #f6e9d3, 1px 2px 3px rgba(0,0,0,.3)}
+
+/* ---------- 架子 ---------- */
+.shelf{width:130px;height:110px}
+.shelf .board{position:absolute;bottom:0;width:130px;height:12px;background:linear-gradient(#5a3a22,#3e2716);border-radius:2px}
+.shelf .jar{position:absolute;left:12px;bottom:12px;width:44px;height:52px;border-radius:6px 6px 8px 8px;background:linear-gradient(90deg,#9c6b2f,#d79b4a 50%,#8a5a22)}
+.shelf .jar::before{content:"";position:absolute;top:-10px;left:-2px;width:48px;height:12px;border-radius:3px;background:linear-gradient(90deg,#222,#555 50%,#222)}
+.shelf .jar::after{content:"CANDLE";position:absolute;top:18px;left:5px;width:34px;padding:3px 0;background:#f3ede2;font-family:var(--mono);font-size:6px;text-align:center}
+.shelf .plant{position:absolute;left:72px;bottom:12px;width:40px;height:30px;background:linear-gradient(90deg,#b4624a,#d98a6c 50%,#a55540);border-radius:0 0 8px 8px}
+.shelf .plant i{position:absolute;bottom:26px;width:12px;height:34px;border-radius:50% 50% 40% 40%;background:#5d7a4a;transform-origin:bottom center}
+
+/* ---------- 耳机 ---------- */
+.phones{width:170px;height:190px}
+.phones .hook{left:77px;top:6px}
+
+/* ---------- 时钟 ---------- */
+.clock{width:176px;height:176px;border-radius:50%;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.35)) drop-shadow(8px 14px 14px rgba(20,10,0,.32))}
+
+/* ---------- 撕页台历 ---------- */
+.cal{width:196px;height:272px}
+.cal::before{content:"";position:absolute;left:97px;top:6px;width:2px;height:18px;background:#3a2a1e;z-index:5}
+.cal .nail{position:absolute;left:91px;top:-4px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eee,#777 60%,#333);z-index:6}
+.cal .under{position:absolute;left:0;width:196px;background:#ece4d4;border-radius:2px}
+.cal .u1{top:24px;height:250px;transform:rotate(1.2deg)}
+.cal .u2{top:24px;height:246px;transform:rotate(-1deg);background:#e4dac6}
+.cal .page{position:absolute;top:22px;left:0;width:196px;height:246px;background:#f7f2e8;text-align:center;
+  clip-path:polygon(0 0,100% 0,100% 97%,92% 99%,84% 97%,75% 100%,66% 97.5%,57% 99.5%,47% 97%,38% 99.5%,28% 97.5%,18% 100%,9% 97.5%,0 99%)}
+.cal .bind{position:absolute;top:22px;left:0;width:196px;height:26px;background:linear-gradient(#3c2a1e,#24170f);border-radius:3px 3px 0 0;z-index:4}
+.cal .bind::before,.cal .bind::after{content:"";position:absolute;top:-6px;width:10px;height:18px;border:3px solid #b79a5c;border-radius:6px}
+.cal .bind::before{left:46px}.cal .bind::after{right:46px}
+.cal .ctop{margin-top:34px;display:flex;justify-content:space-between;padding:0 14px;font-family:var(--mono);font-size:11px;font-weight:bold;letter-spacing:1px}
+.cal .day{font-family:Georgia,serif;font-size:104px;line-height:1;font-weight:bold;color:var(--red);margin-top:8px}
+.cal .week{font-family:var(--mono);font-size:12px;letter-spacing:2px;font-weight:bold;margin-top:4px}
+.cal .hint{font-family:var(--hand-cn);font-size:17px;color:#6b5a48;margin-top:22px}
+.cal .lunar{font-size:11px;opacity:.6;margin-top:4px}
+
+/* ---------- 作品照片 ---------- */
+.pola{width:180px;padding:11px 11px 0;background:#faf7f0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.pola .pimg{height:150px;position:relative;overflow:hidden}
+.pola .pimg::after{content:"作品封面";position:absolute;right:6px;bottom:4px;font-size:9px;color:#fff;opacity:.75}
+.pola .pcap{height:52px;padding-top:8px;font-family:var(--hand-cn);font-size:18px;line-height:1.1}
+.pola .pcap span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1px;opacity:.6;margin-top:3px}
+.tape{position:absolute;top:-12px;left:58px;width:64px;height:22px;background:rgba(232,220,190,.75);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:5}
+.ktag{width:210px;padding:12px 16px 12px 30px;background:#c49a63;border-radius:4px 14px 14px 4px;font-family:var(--mono);position:relative;
+  clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%)}
+.ktag::before{content:"";position:absolute;left:14px;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--felt);box-shadow:inset 1px 1px 2px rgba(0,0,0,.5)}
+.ktag b{display:block;font-size:15px;letter-spacing:3px}
+.ktag span{font-family:var(--hand-cn);font-size:17px}
+
+/* ---------- 博客纸条 ---------- */
+.notes{width:236px;height:300px}
+.notes .sheet{position:absolute;width:224px;background:#f6f0e2;padding:20px 18px}
+.notes .s3{top:22px;left:16px;height:260px;transform:rotate(5deg);background:#e9e0cc}
+.notes .s2{top:14px;left:10px;height:268px;transform:rotate(-4deg);background:#efe7d6}
+.notes .s1{top:6px;left:4px;height:276px;transform:rotate(1deg);
+  background-image:repeating-linear-gradient(transparent 0 25px,rgba(90,120,160,.28) 25px 26px);background-position:0 112px;background-color:#f8f3e8}
+.notes .s1::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:1px;background:rgba(181,70,47,.35)}
+.notes .lbl{font-family:var(--mono);font-size:11px;font-weight:bold;letter-spacing:2px;color:var(--red)}
+.notes .ntitle{font-size:19px;font-weight:bold;line-height:1.35;margin-top:10px}
+.notes .date{font-family:var(--mono);font-size:11px;opacity:.6;margin-top:8px}
+.notes .ex{font-family:var(--hand-cn);font-size:16px;line-height:26px;margin-top:15px;color:#4a4038}
+.notes .go{position:absolute;right:16px;bottom:12px;font-family:var(--hand-cn);font-size:18px;color:var(--red)}
+
+/* ---------- 航空信封 ---------- */
+.env{width:286px;height:182px;padding:9px;background:repeating-linear-gradient(135deg,#B5462F 0 14px,#f6f0e4 14px 24px,#2E5A88 24px 38px,#f6f0e4 38px 48px)}
+.env .in{position:relative;width:100%;height:100%;background:#f6f0e4}
+.env .flapline{position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),rgba(0,0,0,.08) 50%,transparent calc(50% + .5px)) left/50% 60% no-repeat,
+  linear-gradient(to top left,transparent calc(50% - .5px),rgba(0,0,0,.08) 50%,transparent calc(50% + .5px)) right/50% 60% no-repeat}
+.env .par{position:absolute;left:12px;top:12px;padding:3px 7px;border:1.5px solid #2E5A88;color:#2E5A88;font-family:var(--mono);font-size:10px;font-weight:bold;letter-spacing:1px}
+.env .stamp{position:absolute;right:12px;top:10px;width:46px;height:56px;background:#f6f0e4;padding:4px;
+  outline:3px dotted #f6f0e4;outline-offset:1px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.env .stamp div{width:100%;height:100%;background:linear-gradient(160deg,#D9A441,#B5462F);display:flex;align-items:center;justify-content:center;color:#fff3dc;font-family:Georgia;font-size:9px;text-align:center}
+.env .pm{position:absolute;right:42px;top:30px;width:58px;height:58px;border:2px solid rgba(46,40,60,.45);border-radius:50%;
+  font-family:var(--mono);font-size:8px;color:rgba(46,40,60,.6);display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-14deg);line-height:1.2}
+.env .to{position:absolute;left:24px;top:62px;font-family:var(--hand-cn);font-size:30px;line-height:1.05}
+.env .to span{display:block;font-family:var(--hand-en);font-size:18px;color:#2E5A88;margin-top:4px}
+.env .addr{position:absolute;left:150px;bottom:24px;width:100px;height:30px;background:repeating-linear-gradient(transparent 0 13px,rgba(0,0,0,.18) 13px 14px)}
+
+/* ---------- 便签 ---------- */
+.sn{width:128px;height:118px;padding:14px 12px;font-family:var(--hand-cn);font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden}
+.sn small{display:block;font-family:var(--hand-en);font-size:12px;margin-top:8px;opacity:.65}
+.pad{width:128px;height:128px}
+.pad>div:not(.pin){position:absolute;width:120px;height:120px;background:#E9C46A}
+.pad .p3{left:8px;top:8px;background:#cfa94f}.pad .p2{left:4px;top:4px;background:#dcb65a}
+.pad .p1{left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--hand-cn);font-size:20px}
+.pad .p1 b{font-family:var(--sans);font-size:30px;font-weight:300;line-height:1}
+.pad .p1 span{font-family:var(--hand-en);font-size:12px;opacity:.7}
+
+/* ---------- 墙上（相框外） ---------- */
+.flip{width:74px;height:120px}
+.flip .nail{position:absolute;left:31px;top:0;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eee,#777 60%,#333);z-index:3}
+.flip svg{position:absolute;top:4px;left:0}
+.flip .face{position:absolute;top:40px;left:4px;width:66px;height:66px;border-radius:8px;background:linear-gradient(145deg,#c89a62,#9c6f3e);
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a1a0e}
+.flip .face b{font-size:28px;line-height:1;font-family:"STKaiti","KaiTi",serif}
+.flip .face span{font-family:var(--mono);font-size:9px;letter-spacing:1px;margin-top:4px;opacity:.75}
+.guide{width:84px;height:120px}
+.guide .face{background:#f1e7d2;border-radius:42px 42px 8px 8px;color:var(--ink)}
+.guide .face b{font-family:Georgia;font-size:30px;color:var(--red)}
+body.v3 .flip .face{background:linear-gradient(145deg,#d6ad74,#a87a46)}
+
+.grain{position:absolute;inset:0;pointer-events:none;z-index:50;mix-blend-mode:multiply;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.softlight{position:absolute;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse 80% 70% at 30% 20%,rgba(255,236,200,.18),transparent 60%),radial-gradient(ellipse at center,transparent 60%,rgba(40,20,5,.22))}
+.pola .pimg{filter:saturate(.82) contrast(.95)}
+
+/* ============ 原型新增：交互 ============ */
+body{--bg:var(--wall)}
+
+/* 拍立得：悬停时扶正、抬起 */
+.pola.hot:hover,.pola.hot:focus-visible{transform:rotate(calc(var(--r,0deg) * .3)) translateY(-8px) scale(1.04);z-index:20}
+.ktag.hot:hover,.ktag.hot:focus-visible{transform:rotate(var(--r,0deg)) translateX(8px)}
+.notes .s1{transition:transform .3s var(--ease)}
+.notes.hot:hover .s1{transform:rotate(-.5deg) translateY(-6px)}
+
+/* 工牌：悬停时晃一晃 */
+.badge{transform-origin:100px 0}
+.badge.hot:hover,.badge.hot:focus-visible{transform:rotate(var(--r,0deg));animation:swing 1.4s ease-in-out}
+@keyframes swing{
+  20%{transform:rotate(calc(var(--r,0deg) + 4deg))}
+  45%{transform:rotate(calc(var(--r,0deg) - 3deg))}
+  70%{transform:rotate(calc(var(--r,0deg) + 1.5deg))}}
+
+/* 便利贴：只悬停，不点击 */
+.sn{transition:transform .3s var(--ease)}
+.sn:hover{transform:rotate(calc(var(--r,0deg) * -.4)) scale(1.05);z-index:20}
+
+/* 耳机：悬停显示正在听的歌 */
+.phones .np{position:absolute;left:18px;top:184px;white-space:nowrap;padding:5px 12px 4px;background:#f6f0e4;
+  font-family:var(--hand-cn);font-size:16px;opacity:0;transform:translateY(-8px) rotate(-3deg);transition:.3s var(--ease);pointer-events:none}
+.phones:hover .np,.phones:focus-visible .np{opacity:1;transform:rotate(-3deg)}
+.phones:hover .np,.phones:focus-within .np{pointer-events:auto;opacity:1;transform:rotate(-3deg)}
+.phones .np{display:flex;align-items:center;gap:12px;cursor:default}
+.phones .ctl{display:flex;align-items:center;gap:8px;padding-left:12px;border-left:1px dashed rgba(42,36,32,.35)}
+.phones .ctl b{font-family:var(--sans);font-size:15px;font-weight:normal;line-height:1;opacity:.8;cursor:pointer}
+.phones .ctl b:hover,.phones .ctl b:focus-visible{opacity:1;color:var(--red)}
+.phones .vol{display:flex;align-items:flex-end;gap:3px;height:16px}
+.phones .vol i{width:5px;background:rgba(42,36,32,.22);border-radius:1px;cursor:pointer;transition:background .15s}
+.phones .vol i:nth-child(1){height:5px}.phones .vol i:nth-child(2){height:7.5px}.phones .vol i:nth-child(3){height:10px}
+.phones .vol i:nth-child(4){height:12.5px}.phones .vol i:nth-child(5){height:15px}
+.phones .vol i.on{background:var(--ink)}
+.phones .vol i:hover{background:var(--red)}
+
+/* 耳机：播放中轻轻晃，飘出音符 */
+.phones{transform-origin:85px 8px;transition:transform .3s var(--ease)}
+.phones:hover{transform:rotate(calc(var(--r,0deg) + 3deg))}
+.phones.playing{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(calc(var(--r,0deg) - 2.5deg))}}
+.phones .notes-fly{position:absolute;left:0;top:70px;width:170px;height:60px;pointer-events:none}
+.phones .notes-fly i{position:absolute;bottom:0;font-style:normal;font-size:22px;color:var(--ink);opacity:0}
+.phones .notes-fly i:nth-child(1){left:2px}
+.phones .notes-fly i:nth-child(2){left:140px;font-size:26px;animation-delay:.8s!important}
+.phones .notes-fly i:nth-child(3){left:20px;animation-delay:1.6s!important}
+.phones.playing .notes-fly i{animation:floatUp 2.4s ease-out infinite}
+@keyframes floatUp{0%{opacity:0;transform:translate(0,0) rotate(-10deg)}20%{opacity:.75}100%{opacity:0;transform:translate(14px,-90px) rotate(15deg)}}
+body.v3 .phones .notes-fly i{color:#e8dcc4}
+
+/* 时钟指针 */
+.clock .hand{transform-box:view-box;transform-origin:88px 88px}
+.clock .sec{transition:transform .25s cubic-bezier(.4,2.2,.6,1)}
+
+/* 撕页台历：今天这页可以拖下来撕掉，下面是计划 */
+.cal .today{z-index:3;cursor:grab;touch-action:none;transform-origin:15% 0;
+  transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .4s .25s}
+.cal .today.dragging{transition:none;cursor:grabbing}
+.cal .today.torn{transform:translate(60px,560px) rotate(32deg);opacity:0;pointer-events:none}
+.cal .plans{z-index:2;text-align:left;padding:40px 16px 0}
+.cal .plans h5{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--red);margin-bottom:8px}
+.cal .plans li{list-style:none;position:relative;padding:6px 0 6px 22px;border-bottom:1px dashed rgba(0,0,0,.15);
+  font-family:var(--hand-cn);font-size:16px;line-height:1.3}
+.cal .plans li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:2px}
+.cal .plans li.done{opacity:.55;text-decoration:line-through}
+.cal .plans li.done::before{content:"✓";font:bold 12px/11px var(--sans);text-align:center;color:var(--red)}
+.cal .restore{position:absolute;right:14px;bottom:16px;font-family:var(--hand-cn);font-size:15px;color:var(--blue)}
+.cal .restore:hover{text-decoration:underline}
+
+/* 墙上的木牌 */
+.flip .face{transition:transform .3s var(--ease)}
+.flip:hover .face{transform:rotate(-6deg)}
+.phones.playing:hover,.phones.playing:focus-within{animation-play-state:paused}

@@ -1,0 +1,97 @@
+/* ============ 关于我：个人档案桌面 ============ */
+
+/* ---------- 工牌（首页那张的放大版，点一下翻面） ---------- */
+.badge{left:96px;top:136px;width:300px;transform-origin:150px 0;animation:dropIn .7s var(--ease) backwards}
+.badge:hover,.badge:focus-visible{filter:var(--shadow-up);animation:swing 1.4s ease-in-out}
+@keyframes dropIn{from{opacity:0;transform:translateY(-60px) rotate(6deg)}}
+@keyframes swing{20%{transform:rotate(3deg)}45%{transform:rotate(-2.2deg)}70%{transform:rotate(1deg)}}
+.badge .strap{margin:0 auto;width:34px;height:118px;background:#2f4a3c;border-left:2px solid #24392e;border-right:2px solid #24392e;
+  display:flex;justify-content:center;overflow:hidden}
+.badge .strap span{writing-mode:vertical-rl;font-family:var(--mono);font-size:12px;font-weight:bold;letter-spacing:3px;color:#e8dcc4;white-space:nowrap;padding-top:14px}
+.badge .clip{margin:-2px auto 0;width:40px;height:36px;border-radius:4px 4px 10px 10px;background:linear-gradient(90deg,#7c5a26,#e6c983 45%,#8a6629);position:relative}
+.badge .clip::after{content:"";position:absolute;left:13px;top:26px;width:14px;height:18px;border:3px solid #b8954f;border-top:none;border-radius:0 0 7px 7px}
+.badge .card{margin-top:8px;width:300px;height:430px;background:var(--paper);border-radius:16px;position:relative;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08), inset 0 0 0 9px rgba(255,255,255,.4)}
+.badge .card.flipping{animation:flipY .5s ease-in-out}
+.badge .card::after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(125deg,rgba(255,255,255,.5),transparent 35%,transparent 70%,rgba(255,255,255,.18));pointer-events:none}
+.badge .band{height:78px;background:var(--mustard);position:relative}
+.badge .card.rev .band{background:var(--blue)}
+.badge .slot{position:absolute;left:118px;top:14px;width:64px;height:12px;border-radius:6px;background:#5a4630;box-shadow:inset 0 2px 2px rgba(0,0,0,.5)}
+.badge .row{position:absolute;top:44px;left:20px;right:20px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:14px;font-weight:bold;letter-spacing:1px}
+.badge .photo{position:absolute;top:96px;left:60px;width:180px;height:196px;border-radius:8px;background:linear-gradient(160deg,#d8cdbb,#a8977f);overflow:hidden;box-shadow:inset 0 0 0 4px #fff}
+.badge .photo svg{position:absolute;bottom:0;left:0}
+.badge .sticker{position:absolute;top:226px;right:24px;width:64px;height:64px;border-radius:50%;background:var(--red);color:#f6e9d3;
+  font-family:var(--mono);font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;transform:rotate(14deg);box-shadow:0 0 0 3px #f6e9d3, 1px 2px 3px rgba(0,0,0,.3)}
+.badge .name{position:absolute;top:304px;width:100%;text-align:center;font-size:30px;font-weight:bold;letter-spacing:6px}
+.badge .ename{position:absolute;top:346px;width:100%;text-align:center;font-family:var(--mono);font-size:14px;letter-spacing:4px;opacity:.7}
+.badge .role{position:absolute;top:368px;width:100%;text-align:center;font-family:var(--hand-en);font-size:18px;color:var(--red)}
+.badge .barcode{position:absolute;bottom:14px;left:75px;width:150px;height:16px;background:repeating-linear-gradient(90deg,#2a2420 0 2px,transparent 2px 3px,#2a2420 3px 4px,transparent 4px 7px,#2a2420 7px 10px,transparent 10px 11px)}
+/* 背面 */
+.badge .bk-h{margin:26px 26px 10px;font-family:var(--mono);font-size:12px;font-weight:bold;letter-spacing:2px;color:var(--red);border-bottom:2px solid rgba(181,70,47,.5);padding-bottom:8px}
+.badge .bk-row{margin:0 26px;height:46px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid rgba(70,100,140,.22)}
+.badge .bk-row b{font-family:var(--mono);font-size:10px;letter-spacing:2px;opacity:.6}
+.badge .bk-row span{font-size:15px;margin-top:2px}
+.badge .bk-sign{position:absolute;left:0;right:0;top:342px;text-align:center;font-family:var(--hand-en);font-size:30px;color:var(--blue);transform:rotate(-4deg)}
+.badge-hint{left:96px;width:300px;top:742px;text-align:center;font-family:var(--hand-cn);font-size:19px;color:#4b3f33}
+
+/* ---------- 联系卡 ---------- */
+.contact{left:74px;top:790px;width:344px;height:168px;--r:-1.5deg;background:#f7f1e3;padding:16px 22px;
+  background-image:linear-gradient(transparent 44px,rgba(181,70,47,.55) 44px 46px,transparent 46px),repeating-linear-gradient(transparent 0 31px,rgba(70,100,140,.2) 31px 32px);background-position:0 0,0 46px}
+.contact h4{font-family:var(--mono);font-size:12px;letter-spacing:3px;height:30px}
+.contact .mail{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:19px;font-weight:bold;color:var(--blue);border-bottom:2px dotted currentColor;line-height:26px}
+.contact .mail:hover{color:var(--red)}
+.contact .tip{font-family:var(--hand-cn);font-size:15px;opacity:.6;line-height:30px}
+.contact .links{display:flex;gap:16px;font-family:var(--mono);font-size:12px;line-height:30px}
+.contact .links a{color:var(--ink);text-decoration:none}
+.contact .links a:hover{color:var(--red)}
+.contact .stamp{right:18px;top:62px;font-size:15px;transform:rotate(-12deg)}
+
+/* ---------- 中间：打字档案纸 ---------- */
+.file-sheet{left:448px;top:150px;width:690px;height:810px;--r:-.4deg;background:#f8f4ea;padding:52px 56px 0;
+  animation:slideIn .55s var(--ease) .08s backwards}
+@keyframes slideIn{from{opacity:0;transform:translateY(30px) rotate(var(--r))}}
+.file-sheet>.clipr{left:330px;top:-20px;transform:rotate(90deg)}
+.file-sheet .kick{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--red);font-weight:bold}
+.file-sheet h1{margin-top:14px;font-family:var(--serif);font-size:50px;font-weight:normal;line-height:1.12;letter-spacing:.5px}
+.file-sheet .lede{margin-top:20px;width:400px;font-size:15px;line-height:1.85;color:#4a4038}
+.snap{position:absolute;left:470px;top:34px;width:160px;padding:10px 10px 0;background:#fbf8f1;transform:rotate(4deg);box-shadow:2px 4px 8px rgba(0,0,0,.18)}
+.snap .img{height:150px;background:linear-gradient(160deg,#e3c9a0,#b98a62);overflow:hidden;filter:saturate(.85)}
+.snap span{display:block;font-family:var(--hand-en);font-size:15px;line-height:34px;text-align:center}
+.snap .tape{left:46px;top:-12px;width:70px;height:22px;transform:rotate(-6deg)}
+.facts{margin-top:22px;border-top:2px solid rgba(181,70,47,.55)}
+.fact{display:flex;align-items:center;height:40px;border-bottom:1px solid rgba(70,100,140,.22)}
+.fact b{width:96px;flex:none;font-family:var(--mono);font-size:11px;letter-spacing:2px;opacity:.6}
+.fact span{font-size:15px}
+.file-sheet .sec{margin-top:34px;font-family:var(--mono);font-size:12px;letter-spacing:3px;font-weight:bold;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.tool{display:flex;align-items:center;height:54px;border-bottom:1px dashed rgba(60,40,20,.3);padding:0 8px;margin:0 -8px;transition:background .2s}
+.tool:hover,.tool:focus-visible{background:rgba(217,164,65,.18)}
+.tool b{width:124px;flex:none;font-family:var(--mono);font-size:12px;letter-spacing:2px}
+.tool .chips{flex:1}
+.tool .chip{display:inline-block;margin-right:6px;padding:5px 10px;background:#efe4c8;border:1.5px solid #5b4630;font-family:var(--mono);font-size:12px;border-radius:14px}
+.tool em{font-style:normal;font-family:var(--hand-cn);font-size:17px;color:var(--red);white-space:nowrap;opacity:0;transform:translateX(-6px);transition:.25s}
+.tool:hover em,.tool:focus-visible em{opacity:1;transform:none}
+
+/* ---------- 右侧：人生小票（锯齿底边，进场时像打印一样吐出来） ---------- */
+.receipt{left:1186px;top:150px;width:330px;--r:1.6deg}
+.receipt .paper{background:#fbf9f3;padding:30px 26px 40px;font-family:var(--mono);font-size:13px;color:#33302c;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 10px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 10px repeat-x;
+  animation:printOut 1s steps(14) .3s backwards}
+@keyframes printOut{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.receipt .tape{left:130px;top:-4px;width:76px;height:24px;transform:rotate(-2deg)}
+.receipt .shop{text-align:center;font-size:20px;font-weight:bold;letter-spacing:4px}
+.receipt .rsub{text-align:center;font-size:12px;margin-top:6px;opacity:.7;padding-bottom:14px;border-bottom:1.5px dashed #33302c}
+.rrow{display:flex;justify-content:space-between;padding:10px 0}
+.rrow.dim{font-size:11px;opacity:.6;border-bottom:1.5px dashed #33302c}
+.item{display:flex;gap:16px;padding:9px 4px;margin:0 -4px;line-height:1.5;transition:background .2s}
+.item:hover{background:rgba(217,164,65,.2)}
+.item .y{flex:none;font-weight:bold}
+.rrow.total{margin-top:6px;border-top:1.5px dashed #33302c;font-weight:bold;font-size:14px}
+body:not(.en) .receipt .rsub,body:not(.en) .item span:last-child,body:not(.en) .rrow.total span:last-child{font-family:var(--sans);font-weight:normal}
+.rbar{height:40px;margin:8px 20px 0;background:repeating-linear-gradient(90deg,#2a2420 0 2px,transparent 2px 4px,#2a2420 4px 5px,transparent 5px 8px,#2a2420 8px 11px,transparent 11px 12px)}
+.thanks{text-align:center;font-size:11px;letter-spacing:2px;margin-top:12px}
+
+/* ---------- 最近在做：便利贴 ---------- */
+.now{left:1230px;top:752px;width:236px;height:196px;--r:-3deg;background:#F2D06B;padding:30px 24px;
+  font-family:var(--hand-cn);font-size:21px;line-height:1.45;color:#3a2e1c;transition:transform .3s var(--ease)}
+.now:hover{transform:rotate(1deg) scale(1.04)}

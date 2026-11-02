@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>首页设计稿</title>
+<style>
+  :root{
+    --ink:#2A2420; --paper:#F3EDE2; --red:#B5462F; --mustard:#D9A441;
+    --hand-cn:"STXingkai","KaiTi",serif; --hand-en:"Ink Free","Segoe Script",cursive;
+    --mono:"Courier New","Consolas",monospace; --sans:"Microsoft YaHei",sans-serif;
+    --shadow:drop-shadow(1px 2px 1.5px rgba(20,10,0,.3)) drop-shadow(6px 12px 12px rgba(20,10,0,.26));
+  }
+  /* ---------- 主题 ---------- */
+  body.v1{--wall:#E9E3D8; --frame:#3B2A20; --frameW:26px; --felt:#C9B79C; --peg:#7A4A2E; --hole:rgba(25,12,4,.75);}
+  body.v2{--wall:#F4F1EC; --frame:#B08A5E; --frameW:16px; --felt:#E2CFAE; --peg:#E2CFAE; --hole:rgba(70,45,20,.55); --panel:#BDB6AC;}
+  body.v3{--wall:#26211D; --frame:#2B1D15; --frameW:28px; --felt:#4E4C38; --peg:#5A3622; --hole:rgba(0,0,0,.8);}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1600px;height:1000px;overflow:hidden;background:var(--wall);font-family:var(--sans);color:var(--ink);position:relative}
+  .wall-noise{position:absolute;inset:0;opacity:.35;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .site-mark{position:absolute;font-family:var(--mono);font-size:13px;letter-spacing:3px;opacity:.65}
+  body.v3 .site-mark{color:#d8cbb6}
+
+  /* ---------- 相框 + 毛毡 ---------- */
+  .frame{position:absolute;background:var(--frame);padding:var(--frameW);border-radius:6px;
+    box-shadow:0 30px 50px -10px rgba(30,15,5,.45),0 6px 12px rgba(30,15,5,.3), inset 0 2px 0 rgba(255,255,255,.12), inset 0 -3px 0 rgba(0,0,0,.35);}
+  .frame::before{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
+    background:repeating-linear-gradient(92deg,rgba(255,255,255,.04) 0 3px,rgba(0,0,0,.05) 3px 7px,transparent 7px 13px)}
+  .felt{position:relative;width:100%;height:100%;background-color:var(--felt);overflow:hidden;
+    box-shadow:inset 0 6px 14px rgba(0,0,0,.35), inset 0 -2px 6px rgba(0,0,0,.2);}
+  .felt::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .38 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  body.v2 .felt{background-image:radial-gradient(circle,var(--hole) 3.2px,transparent 4.2px);background-size:34px 34px;background-position:17px 17px}
+  body.v2 .felt::before{opacity:.35}
+
+  .peg{position:absolute;background-color:var(--peg);border-radius:18px;
+    background-image:radial-gradient(circle,var(--hole) 4px,transparent 5px),linear-gradient(160deg,rgba(255,255,255,.08),rgba(0,0,0,.12));
+    background-size:36px 36px,100% 100%;background-position:18px 18px,0 0;
+    box-shadow:6px 10px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18)}
+  .panel{position:absolute;background:var(--panel);border-radius:6px;box-shadow:4px 8px 14px rgba(0,0,0,.25), inset 0 0 0 1px rgba(0,0,0,.06)}
+  .panel::before{content:"";position:absolute;inset:0;border-radius:6px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .lamp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 75% at 45% 35%,rgba(255,214,150,.22),transparent 60%),radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.45))}
+
+  .obj{position:absolute;filter:var(--shadow)}
+  .pin{position:absolute;width:14px;height:14px;border-radius:50%;z-index:5;
+    background:radial-gradient(circle at 35% 30%,#fff8 0 2px,var(--pc,#B5462F) 3px,#0006 9px);box-shadow:2px 3px 3px rgba(0,0,0,.4)}
+  .hook{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e2b5,#a87d3a 55%,#5b3f17);box-shadow:2px 3px 3px rgba(0,0,0,.45);z-index:5}
+
+  /* ---------- 标签机胶带 ---------- */
+  .dymo{background:#151312;color:#f1ece4;font-family:"Arial Black","Impact",sans-serif;font-size:21px;letter-spacing:4px;
+    padding:9px 22px 8px;border-radius:4px;text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.8);
+    background-image:linear-gradient(180deg,rgba(255,255,255,.1),transparent 40%,rgba(0,0,0,.25))}
+  body.v3 .dymo{background-color:#8f2f22}
+
+  /* ---------- 工牌 ---------- */
+  .badge{width:200px}
+  .badge .hook{left:92px;top:-6px}
+  .strap{margin:0 auto;width:26px;height:168px;background:#2f4a3c;border-left:2px solid #24392e;border-right:2px solid #24392e;
+    display:flex;justify-content:center;overflow:hidden}
+  body.v3 .strap{background:#8f2f22;border-color:#6e2219}
+  .strap span{writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;font-weight:bold;letter-spacing:3px;color:#e8dcc4;white-space:nowrap;padding-top:16px}
+  .clip{margin:-2px auto 0;width:30px;height:30px;border-radius:4px 4px 8px 8px;background:linear-gradient(90deg,#7c5a26,#e6c983 45%,#8a6629);position:relative}
+  .clip::after{content:"";position:absolute;left:10px;top:22px;width:10px;height:14px;border:3px solid #b8954f;border-top:none;border-radius:0 0 6px 6px}
+  .card{margin-top:6px;width:200px;height:286px;background:var(--paper);border-radius:12px;position:relative;overflow:hidden;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.08), inset 0 0 0 7px rgba(255,255,255,.4)}
+  .card::after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(125deg,rgba(255,255,255,.5),transparent 35%,transparent 70%,rgba(255,255,255,.18));pointer-events:none}
+  .card .band{height:52px;background:var(--mustard);position:relative}
+  .card .slot{position:absolute;left:78px;top:10px;width:44px;height:9px;border-radius:5px;background:#5a4630;box-shadow:inset 0 2px 2px rgba(0,0,0,.5)}
+  .card .row{position:absolute;top:28px;left:14px;right:14px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;font-weight:bold;letter-spacing:1px}
+  .card .photo{position:absolute;top:64px;left:40px;width:120px;height:132px;border-radius:6px;background:linear-gradient(160deg,#d8cdbb,#a8977f);overflow:hidden;box-shadow:inset 0 0 0 3px #fff}
+  .card .photo svg{position:absolute;bottom:0;left:0}
+  .card .name{position:absolute;top:204px;width:100%;text-align:center;font-size:20px;font-weight:bold;letter-spacing:4px}
+  .card .ename{position:absolute;top:231px;width:100%;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:3px;opacity:.7}
+  .card .role{position:absolute;top:248px;width:100%;text-align:center;font-family:var(--hand-en);font-size:13px;color:var(--red)}
+  .card .barcode{position:absolute;bottom:10px;left:50px;width:100px;height:12px;background:repeating-linear-gradient(90deg,#2a2420 0 2px,transparent 2px 3px,#2a2420 3px 4px,transparent 4px 7px,#2a2420 7px 10px,transparent 10px 11px)}
+  .sticker{position:absolute;top:150px;right:16px;width:44px;height:44px;border-radius:50%;background:var(--red);color:#f6e9d3;
+    font-family:var(--mono);font-size:8px;font-weight:bold;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;transform:rotate(14deg);box-shadow:0 0 0 2px #f6e9d3, 1px 2px 3px rgba(0,0,0,.3)}
+
+  /* ---------- 架子 ---------- */
+  .shelf{width:130px;height:110px}
+  .shelf .board{position:absolute;bottom:0;width:130px;height:12px;background:linear-gradient(#5a3a22,#3e2716);border-radius:2px}
+  .shelf .jar{position:absolute;left:12px;bottom:12px;width:44px;height:52px;border-radius:6px 6px 8px 8px;background:linear-gradient(90deg,#9c6b2f,#d79b4a 50%,#8a5a22)}
+  .shelf .jar::before{content:"";position:absolute;top:-10px;left:-2px;width:48px;height:12px;border-radius:3px;background:linear-gradient(90deg,#222,#555 50%,#222)}
+  .shelf .jar::after{content:"CANDLE";position:absolute;top:18px;left:5px;width:34px;padding:3px 0;background:#f3ede2;font-family:var(--mono);font-size:6px;text-align:center}
+  .shelf .plant{position:absolute;left:72px;bottom:12px;width:40px;height:30px;background:linear-gradient(90deg,#b4624a,#d98a6c 50%,#a55540);border-radius:0 0 8px 8px}
+  .shelf .plant i{position:absolute;bottom:26px;width:12px;height:34px;border-radius:50% 50% 40% 40%;background:#5d7a4a;transform-origin:bottom center}
+
+  /* ---------- 耳机 ---------- */
+  .phones{width:170px;height:190px}
+  .phones .hook{left:77px;top:6px}
+
+  /* ---------- 时钟 ---------- */
+  .clock{width:176px;height:176px;border-radius:50%;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.35)) drop-shadow(8px 14px 14px rgba(20,10,0,.32))}
+
+  /* ---------- 撕页台历 ---------- */
+  .cal{width:196px;height:272px}
+  .cal::before{content:"";position:absolute;left:97px;top:6px;width:2px;height:18px;background:#3a2a1e;z-index:5}
+  .cal .nail{position:absolute;left:91px;top:-4px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eee,#777 60%,#333);z-index:6}
+  .cal .under{position:absolute;left:0;width:196px;background:#ece4d4;border-radius:2px}
+  .cal .u1{top:24px;height:250px;transform:rotate(1.2deg)}
+  .cal .u2{top:24px;height:246px;transform:rotate(-1deg);background:#e4dac6}
+  .cal .page{position:absolute;top:22px;left:0;width:196px;height:246px;background:#f7f2e8;text-align:center;
+    clip-path:polygon(0 0,100% 0,100% 97%,92% 99%,84% 97%,75% 100%,66% 97.5%,57% 99.5%,47% 97%,38% 99.5%,28% 97.5%,18% 100%,9% 97.5%,0 99%)}
+  .cal .bind{position:absolute;top:0;left:0;width:196px;height:26px;background:linear-gradient(#3c2a1e,#24170f);border-radius:3px 3px 0 0;z-index:3}
+  .cal .bind::before,.cal .bind::after{content:"";position:absolute;top:-6px;width:10px;height:18px;border:3px solid #b79a5c;border-radius:6px}
+  .cal .bind::before{left:46px}.cal .bind::after{right:46px}
+  .cal .ctop{margin-top:34px;display:flex;justify-content:space-between;padding:0 14px;font-family:var(--mono);font-size:11px;font-weight:bold;letter-spacing:1px}
+  .cal .day{font-family:Georgia,serif;font-size:104px;line-height:1;font-weight:bold;color:var(--red);margin-top:8px}
+  .cal .week{font-family:var(--mono);font-size:12px;letter-spacing:2px;font-weight:bold;margin-top:4px}
+  .cal .hint{font-family:var(--hand-cn);font-size:17px;color:#6b5a48;margin-top:22px}
+  .cal .lunar{font-size:11px;opacity:.6;margin-top:4px}
+
+  /* ---------- 作品照片 ---------- */
+  .pola{width:180px;padding:11px 11px 0;background:#faf7f0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+  .pola .pimg{height:150px;position:relative;overflow:hidden}
+  .pola .pimg::after{content:"作品封面";position:absolute;right:6px;bottom:4px;font-size:9px;color:#fff;opacity:.75}
+  .pola .pcap{height:52px;padding-top:8px;font-family:var(--hand-cn);font-size:18px;line-height:1.1}
+  .pola .pcap span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1px;opacity:.6;margin-top:3px}
+  .tape{position:absolute;top:-12px;left:58px;width:64px;height:22px;background:rgba(232,220,190,.75);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:5}
+  .ktag{width:210px;padding:12px 16px 12px 30px;background:#c49a63;border-radius:4px 14px 14px 4px;font-family:var(--mono);position:relative;
+    clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%)}
+  .ktag::before{content:"";position:absolute;left:14px;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--felt);box-shadow:inset 1px 1px 2px rgba(0,0,0,.5)}
+  .ktag b{display:block;font-size:15px;letter-spacing:3px}
+  .ktag span{font-family:var(--hand-cn);font-size:17px}
+
+  /* ---------- 博客纸条 ---------- */
+  .notes{width:236px;height:300px}
+  .notes .sheet{position:absolute;width:224px;background:#f6f0e2;padding:20px 18px}
+  .notes .s3{top:22px;left:16px;height:260px;transform:rotate(5deg);background:#e9e0cc}
+  .notes .s2{top:14px;left:10px;height:268px;transform:rotate(-4deg);background:#efe7d6}
+  .notes .s1{top:6px;left:4px;height:276px;transform:rotate(1deg);
+    background-image:repeating-linear-gradient(transparent 0 25px,rgba(90,120,160,.28) 25px 26px);background-position:0 112px;background-color:#f8f3e8}
+  .notes .s1::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:1px;background:rgba(181,70,47,.35)}
+  .notes .lbl{font-family:var(--mono);font-size:11px;font-weight:bold;letter-spacing:2px;color:var(--red)}
+  .notes .ntitle{font-size:19px;font-weight:bold;line-height:1.35;margin-top:10px}
+  .notes .date{font-family:var(--mono);font-size:11px;opacity:.6;margin-top:8px}
+  .notes .ex{font-family:var(--hand-cn);font-size:16px;line-height:26px;margin-top:15px;color:#4a4038}
+  .notes .go{position:absolute;right:16px;bottom:12px;font-family:var(--hand-cn);font-size:18px;color:var(--red)}
+
+  /* ---------- 航空信封 ---------- */
+  .env{width:286px;height:182px;padding:9px;background:repeating-linear-gradient(135deg,#B5462F 0 14px,#f6f0e4 14px 24px,#2E5A88 24px 38px,#f6f0e4 38px 48px)}
+  .env .in{position:relative;width:100%;height:100%;background:#f6f0e4}
+  .env .flapline{position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),rgba(0,0,0,.08) 50%,transparent calc(50% + .5px)) left/50% 60% no-repeat,
+    linear-gradient(to top left,transparent calc(50% - .5px),rgba(0,0,0,.08) 50%,transparent calc(50% + .5px)) right/50% 60% no-repeat}
+  .env .par{position:absolute;left:12px;top:12px;padding:3px 7px;border:1.5px solid #2E5A88;color:#2E5A88;font-family:var(--mono);font-size:10px;font-weight:bold;letter-spacing:1px}
+  .env .stamp{position:absolute;right:12px;top:10px;width:46px;height:56px;background:#f6f0e4;padding:4px;
+    outline:3px dotted #f6f0e4;outline-offset:1px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .env .stamp div{width:100%;height:100%;background:linear-gradient(160deg,#D9A441,#B5462F);display:flex;align-items:center;justify-content:center;color:#fff3dc;font-family:Georgia;font-size:9px;text-align:center}
+  .env .pm{position:absolute;right:42px;top:30px;width:58px;height:58px;border:2px solid rgba(46,40,60,.45);border-radius:50%;
+    font-family:var(--mono);font-size:8px;color:rgba(46,40,60,.6);display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-14deg);line-height:1.2}
+  .env .to{position:absolute;left:24px;top:62px;font-family:var(--hand-cn);font-size:30px;line-height:1.05}
+  .env .to span{display:block;font-family:var(--hand-en);font-size:18px;color:#2E5A88;margin-top:4px}
+  .env .addr{position:absolute;left:150px;bottom:24px;width:100px;height:30px;background:repeating-linear-gradient(transparent 0 13px,rgba(0,0,0,.18) 13px 14px)}
+
+  /* ---------- 便签 ---------- */
+  .sn{width:128px;height:118px;padding:14px 12px;font-family:var(--hand-cn);font-size:15px;line-height:1.35;white-space:nowrap}
+  .sn small{display:block;font-family:var(--hand-en);font-size:12px;margin-top:8px;opacity:.65}
+  .pad{width:128px;height:128px}
+  .pad>div:not(.pin){position:absolute;width:120px;height:120px;background:#E9C46A}
+  .pad .p3{left:8px;top:8px;background:#cfa94f}.pad .p2{left:4px;top:4px;background:#dcb65a}
+  .pad .p1{left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--hand-cn);font-size:20px}
+  .pad .p1 b{font-family:var(--sans);font-size:30px;font-weight:300;line-height:1}
+  .pad .p1 span{font-family:var(--hand-en);font-size:12px;opacity:.7}
+
+  /* ---------- 墙上（相框外） ---------- */
+  .flip{width:74px;height:120px}
+  .flip .nail{position:absolute;left:31px;top:0;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eee,#777 60%,#333);z-index:3}
+  .flip svg{position:absolute;top:4px;left:0}
+  .flip .face{position:absolute;top:40px;left:4px;width:66px;height:66px;border-radius:8px;background:linear-gradient(145deg,#c89a62,#9c6f3e);
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a1a0e}
+  .flip .face b{font-size:28px;line-height:1;font-family:"STKaiti","KaiTi",serif}
+  .flip .face span{font-family:var(--mono);font-size:9px;letter-spacing:1px;margin-top:4px;opacity:.75}
+  .guide{width:84px;height:120px}
+  .guide .face{background:#f1e7d2;border-radius:42px 42px 8px 8px;color:var(--ink)}
+  .guide .face b{font-family:Georgia;font-size:30px;color:var(--red)}
+  body.v3 .flip .face{background:linear-gradient(145deg,#d6ad74,#a87a46)}
+
+  .grain{position:absolute;inset:0;pointer-events:none;z-index:50;mix-blend-mode:multiply;opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .softlight{position:absolute;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse 80% 70% at 30% 20%,rgba(255,236,200,.18),transparent 60%),radial-gradient(ellipse at center,transparent 60%,rgba(40,20,5,.22))}
+  .pola .pimg{filter:saturate(.82) contrast(.95)}
+</style>
+</head>
+<body>
+<div class="wall-noise"></div>
+<div class="site-mark" id="mark">YOUR NAME — PERSONAL BOARD · EST. 2026</div>
+<div class="frame" id="frame"><div class="felt" id="felt"></div></div>
+
+<script>
+const v = new URLSearchParams(location.search).get('v') || '1';
+document.body.className = 'v' + v;
+const now = new Date();
+
+/* ---------- 物件模板 ---------- */
+const person = `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="48" r="24" fill="#6d5c48"/><path d="M14 120 C18 86 40 76 60 76 C80 76 102 86 106 120Z" fill="#6d5c48"/></svg>`;
+const T = {
+  dymo:()=>`<div class="obj dymo">CURIOUS ABOUT THE WORLD.</div>`,
+  badge:()=>`<div class="obj badge"><div class="hook"></div>
+    <div class="strap"><span>CURIOUS · ABOUT · THE · WORLD · CURIOUS · ABOUT</span></div><div class="clip"></div>
+    <div class="card"><div class="band"><div class="slot"></div></div>
+      <div class="row"><span>No.001</span><span>VISITOR PASS</span></div>
+      <div class="photo">${person}</div>
+      <div class="sticker">STAY<br>CURI<br>OUS</div>
+      <div class="name">你的名字</div><div class="ename">YOUR NAME</div>
+      <div class="role">Generalist · Maker</div><div class="barcode"></div></div></div>`,
+  shelf:()=>`<div class="obj shelf"><div class="jar"></div><div class="plant">
+      <i style="left:6px;transform:rotate(-24deg)"></i><i style="left:14px;height:42px"></i><i style="left:22px;transform:rotate(22deg)"></i></div><div class="board"></div></div>`,
+  phones:()=>`<div class="obj phones"><div class="hook"></div><svg width="170" height="190" viewBox="0 0 170 190">
+      <path d="M28 118 V84 a57 57 0 0 1 114 0 V118" fill="none" stroke="#1c1815" stroke-width="11" stroke-linecap="round"/>
+      <path d="M40 92 a45 45 0 0 1 90 0" fill="none" stroke="#7a5638" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <rect x="10" y="104" width="40" height="70" rx="18" fill="#26201c"/><rect x="120" y="104" width="40" height="70" rx="18" fill="#26201c"/>
+      <rect x="40" y="112" width="12" height="54" rx="6" fill="#6b4a32"/><rect x="118" y="112" width="12" height="54" rx="6" fill="#6b4a32"/>
+      <circle cx="30" cy="139" r="7" fill="#3a322c"/><circle cx="140" cy="139" r="7" fill="#3a322c"/>
+      <circle cx="140" cy="139" r="2.5" fill="#D9A441"/></svg></div>`,
+  clock:()=>{
+    /* 参考 SEIKO 挂钟：深棕亮面塑料外圈、奶油色表盘、细衬线全数字、黑色锥形指针、金色细秒针 */
+    const h=now.getHours()%12, m=now.getMinutes(), s=now.getSeconds();
+    const C=88, R=72;
+    let dots='';for(let i=0;i<60;i++){if(i%5===0)continue;const a=i*6*Math.PI/180;
+      dots+=`<circle cx="${C+Math.sin(a)*R}" cy="${C-Math.cos(a)*R}" r="1" fill="#3a332b"/>`}
+    let nums='';for(let n=1;n<=12;n++){const a=n*30*Math.PI/180, r=58;
+      nums+=`<text x="${C+Math.sin(a)*r}" y="${C-Math.cos(a)*r+7.5}" text-anchor="middle" font-family="Georgia,serif" font-size="18.5" fill="#1f1b17">${n}</text>`}
+    const hand=(deg,len,w,tail)=>`<path d="M${C-w/2} ${C+tail} L${C-w*0.28} ${C-len} L${C+w*0.28} ${C-len} L${C+w/2} ${C+tail}Z" fill="#1d1a17" transform="rotate(${deg} ${C} ${C})"/>`;
+    return `<div class="obj clock"><svg width="176" height="176" viewBox="0 0 176 176">
+      <defs>
+        <radialGradient id="rim" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7a4a2c"/><stop offset=".5" stop-color="#3a1f10"/><stop offset="1" stop-color="#170b05"/></radialGradient>
+        <radialGradient id="dial" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#f1ead2"/><stop offset="1" stop-color="#ddd3b4"/></radialGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <circle cx="${C}" cy="${C}" r="87" fill="url(#rim)"/>
+      <circle cx="${C}" cy="${C}" r="85" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/><path d="M${C-70} ${C-40} A82 82 0 0 1 ${C+20} ${C-82}" fill="none" stroke="rgba(255,225,190,.45)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="${C}" cy="${C}" r="79" fill="#1e110a"/>
+      <circle cx="${C}" cy="${C}" r="77.5" fill="url(#dial)"/>
+      <circle cx="${C}" cy="${C}" r="77.5" fill="none" stroke="rgba(60,35,15,.35)" stroke-width="4"/>
+      ${dots}${nums}
+      <text x="${C}" y="${C-26}" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" font-weight="bold" letter-spacing="1.2" fill="#2a2420">CURIOUS</text>
+      <text x="${C}" y="${C+32}" text-anchor="middle" font-family="Georgia,serif" font-size="5.5" letter-spacing="1" fill="#2a2420">QUARTZ</text>
+      ${hand(h*30+m/2,40,6.5,9)}${hand(m*6+s/10,58,4.8,10)}
+      <g transform="rotate(${s*6} ${C} ${C})"><line x1="${C}" y1="${C+16}" x2="${C}" y2="${C-66}" stroke="#c6982f" stroke-width="1"/><circle cx="${C}" cy="${C+13}" r="2.2" fill="#c6982f"/></g>
+      <circle cx="${C}" cy="${C}" r="3.4" fill="#1d1a17"/><circle cx="${C}" cy="${C}" r="1.5" fill="#c6982f"/>
+      <path d="M${C-62} ${C-38} A72 72 0 0 1 ${C+30} ${C-70} A80 80 0 0 0 ${C-62} ${C-38}Z" fill="url(#glass)"/>
+      <circle cx="${C}" cy="${C}" r="77.5" fill="url(#glass)" opacity=".35"/>
+    </svg></div>`},
+  cal:()=>{
+    const wk=['SUNDAY · 星期日','MONDAY · 星期一','TUESDAY · 星期二','WEDNESDAY · 星期三','THURSDAY · 星期四','FRIDAY · 星期五','SATURDAY · 星期六'][now.getDay()];
+    const mo=now.toLocaleString('en',{month:'long'}).toUpperCase();
+    return `<div class="obj cal"><div class="nail"></div><div class="under u2"></div><div class="under u1"></div>
+      <div class="page"><div class="bind"></div>
+        <div class="ctop"><span>${now.getFullYear()}</span><span>${mo} · ${now.getMonth()+1}月</span></div>
+        <div class="day">${String(now.getDate()).padStart(2,'0')}</div>
+        <div class="week">${wk}</div>
+        <div class="hint">往下撕，看看我的计划 ↓</div></div></div>`},
+  pola:(i)=>{
+    const arts=[
+      'radial-gradient(circle at 70% 35%,#e9b76a 0 26px,transparent 27px),linear-gradient(#7f9a8c 0 62%,#5a6e5f 62%)',
+      'linear-gradient(135deg,#2E5A88 0 50%,#d9cdb5 50%),radial-gradient(circle,#fff,#fff)',
+      'repeating-linear-gradient(90deg,#B5462F 0 18px,#e7d6b8 18px 36px)',
+      'radial-gradient(circle at 30% 60%,#D9A441 0 34px,transparent 35px),radial-gradient(circle at 72% 40%,#3B2A20 0 22px,transparent 23px),#e6dccb'];
+    const caps=[['项目一 · 品牌','2026 · BRANDING'],['项目二 · 小程序','2026 · UI/UX'],['项目三 · 3D','2025 · MOTION'],['项目四 · 摄影','2025 · PHOTO']];
+    return `<div class="obj pola"><div class="tape"></div><div class="pimg" style="background:${arts[i]}"></div><div class="pcap">${caps[i][0]}<span>${caps[i][1]}</span></div></div>`},
+  ktag:()=>`<div class="obj ktag"><b>WORKS · 作品集</b><span>查看全部作品 →</span></div>`,
+  notes:()=>`<div class="obj notes"><div class="sheet s3"></div><div class="sheet s2"></div>
+    <div class="sheet s1"><div class="lbl">BLOG · 最新一篇</div>
+      <div class="ntitle">为什么我总是同时<br>开十个坑</div><div class="date">2026.10.08 · 阅读 5 分钟</div>
+      <div class="ex">好奇心是一种很难<br>关掉的东西……</div><div class="go">去读读 →</div></div>
+    <div class="pin" style="left:112px;top:0;--pc:#2E5A88"></div></div>`,
+  env:()=>`<div class="obj env"><div class="in"><div class="flapline"></div>
+      <div class="par">PAR AVION · 航空</div><div class="stamp"><div>CURIOUS<br>2026</div></div>
+      <div class="pm">${now.getDate()} ${now.toLocaleString('en',{month:'short'}).toUpperCase()}<br>${now.getFullYear()}<br>· HELLO ·</div>
+      <div class="to">写信给我<span>Say hi →</span></div><div class="addr"></div></div>
+    <div class="pin" style="left:136px;top:-4px;--pc:#D9A441"></div></div>`,
+  sn:(i)=>{const d=[['#F2D06B','网站好可爱！<br>台历撕上瘾了~','— 小A'],['#E8A8A0','从东京路过，<br>你好呀','— Ken'],['#A9C9B4','耳机里的歌<br>叫什么？','— 匿名']][i];
+    return `<div class="obj sn" style="background:${d[0]}">${d[1]}<small>${d[2]}</small><div class="pin" style="left:51px;top:-5px;--pc:#3B2A20"></div></div>`},
+  pad:()=>`<div class="obj pad"><div class="p3"></div><div class="p2"></div><div class="p1"><b>+</b>给我留言<span>leave a note</span></div>
+    <div class="pin" style="left:53px;top:-5px"></div></div>`,
+};
+const flip = ()=>`<div class="obj flip"><div class="nail"></div><svg width="74" height="44"><path d="M37 6 L10 42 M37 6 L64 42" stroke="#6b5440" stroke-width="1.6" fill="none"/></svg>
+  <div class="face"><b>中</b><span>EN ↻</span></div></div>`;
+const guide = ()=>`<div class="obj flip guide"><div class="nail"></div><svg width="84" height="44"><path d="M42 6 L18 42 M42 6 L66 42" stroke="#6b5440" stroke-width="1.6" fill="none"/></svg>
+  <div class="face" style="left:6px;width:72px;height:74px"><b>?</b><span>HOW TO PLAY</span></div></div>`;
+
+/* ---------- 三种布局（毛毡内坐标） ---------- */
+const L = {
+  '1':{frame:[90,80,1420,840], mark:[92,40], flip:[1522,96], guide:[1512,780],
+    peg:[30,30,380,728],
+    items:[['dymo',490,44,-2],['badge',62,32,0],['shelf',262,150,0],['phones',236,470,-4],['clock',48,568,0],
+      ['pola0',470,130,-4],['pola1',672,118,3],['pola2',486,392,2],['pola3',680,404,-3],['ktag',540,676,-2],
+      ['notes',892,110,2],['env',880,476,-3],['cal',1146,52,0],['sn0',1132,346,-5],['sn1',1238,418,4],['sn2',1162,500,3],['pad',1220,612,-2]]},
+  '2':{frame:[110,90,1380,820], mark:[112,46], flip:[1508,104], guide:[1504,768],
+    panel:[884,36,458,716],
+    items:[['dymo',44,40,0],['badge',70,118,0],['phones',318,128,0],['clock',328,428,0],
+      ['pola0',512,110,0],['pola1',700,110,0],['pola2',512,404,0],['pola3',700,404,0],['ktag',556,690,0],
+      ['cal',900,66,0],['notes',1100,62,1],['env',910,382,-1],['sn0',1220,384,-4],['sn1',924,602,3],['sn2',1062,616,-3],['pad',1196,600,2]]},
+  '3':{frame:[80,70,1420,860], mark:[82,30], flip:[1514,90], guide:[1508,790],
+    peg:[996,28,346,748], lamp:true,
+    items:[['dymo',46,40,-3],['pola0',60,120,-5],['pola1',258,104,3],['pola2',96,388,4],['pola3',300,372,-2],['ktag',150,654,3],
+      ['cal',520,56,2],['clock',746,64,0],['notes',512,372,-3],['env',740,560,4],
+      ['sn0',770,286,-6],['sn1',866,330,5],['pad',790,420,-3],['sn2',436,668,-4],
+      ['badge',1032,30,0],['shelf',1196,140,0],['phones',1158,470,5]]},
+}[v];
+
+const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const place=(el,x,y,r)=>{el.style.left=x+'px';el.style.top=y+'px';if(r)el.style.transform=`rotate(${r}deg)`;return el};
+const fr=document.getElementById('frame'), felt=document.getElementById('felt');
+Object.assign(fr.style,{left:L.frame[0]+'px',top:L.frame[1]+'px',width:L.frame[2]+'px',height:L.frame[3]+'px'});
+place(document.getElementById('mark'),...L.mark);
+if(L.peg){const p=$(`<div class="peg"></div>`);Object.assign(p.style,{left:L.peg[0]+'px',top:L.peg[1]+'px',width:L.peg[2]+'px',height:L.peg[3]+'px'});felt.appendChild(p)}
+if(L.panel){const p=$(`<div class="panel"></div>`);Object.assign(p.style,{left:L.panel[0]+'px',top:L.panel[1]+'px',width:L.panel[2]+'px',height:L.panel[3]+'px'});felt.appendChild(p)}
+for(const [k,x,y,r] of L.items){
+  const m=k.match(/^([a-z]+)(\d?)$/); felt.appendChild(place($(T[m[1]](+m[2]||0)),x,y,r));
+}
+if(L.lamp) felt.appendChild($(`<div class="lamp"></div>`)); else felt.appendChild($(`<div class="softlight"></div>`));
+felt.appendChild($(`<div class="grain"></div>`));
+document.body.appendChild(place($(flip()),...L.flip));
+document.body.appendChild(place($(guide()),...L.guide));
+</script>
+</body>
+</html>
