@@ -188,7 +188,7 @@ body{--bg:var(--wall)}
 .phones .np{position:absolute;left:18px;top:184px;white-space:nowrap;padding:5px 12px 4px;background:#f6f0e4;
   font-family:var(--hand-cn);font-size:16px;opacity:0;transform:translateY(-8px) rotate(-3deg);transition:.3s var(--ease);pointer-events:none}
 .phones:hover .np,.phones:focus-visible .np{opacity:1;transform:rotate(-3deg)}
-.phones:hover .np,.phones:focus-within .np{pointer-events:auto;opacity:1;transform:rotate(-3deg)}
+.phones:hover .np,.phones:has(:focus-visible) .np{pointer-events:auto;opacity:1;transform:rotate(-3deg)}
 .phones .np{display:flex;align-items:center;gap:12px;cursor:default}
 .phones .ctl{display:flex;align-items:center;gap:8px;padding-left:12px;border-left:1px dashed rgba(42,36,32,.35)}
 .phones .ctl b{font-family:var(--sans);font-size:15px;font-weight:normal;line-height:1;opacity:.8;cursor:pointer}
@@ -236,4 +236,4 @@ body.v3 .phones .notes-fly i{color:#e8dcc4}
 /* 墙上的木牌 */
 .flip .face{transition:transform .3s var(--ease)}
 .flip:hover .face{transform:rotate(-6deg)}
-.phones.playing:hover,.phones.playing:focus-within{animation-play-state:paused}
+.phones.playing:hover,.phones.playing:has(:focus-visible){animation-play-state:paused}

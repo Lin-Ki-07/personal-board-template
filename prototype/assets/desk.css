@@ -41,7 +41,7 @@
 .dm.playing .ic-hp{animation:dmBob 1.2s ease-in-out infinite}
 @keyframes dmBob{50%{transform:rotate(-7deg)}}
 .dm-panel{position:absolute;right:0;top:62px;padding-top:12px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .25s,transform .3s var(--ease)}
-.dm:hover .dm-panel,.dm:focus-within .dm-panel{opacity:1;pointer-events:auto;transform:none}
+.dm:hover .dm-panel,.dm:has(:focus-visible) .dm-panel{opacity:1;pointer-events:auto;transform:none}
 .dm-card{background:#f6f0e4;padding:9px 14px 10px;box-shadow:var(--shadow);transform:rotate(-2deg);white-space:nowrap}
 .dm-title{font-family:var(--hand-cn);font-size:16px;max-width:240px;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
 .dm-row{display:flex;align-items:center;gap:12px}
