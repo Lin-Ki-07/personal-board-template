@@ -260,6 +260,8 @@ function postOf(p) {
 /* ============ 界面文案 ============ */
 const I18N = {
   zh: {
+    'intro.name': '你的名字', 'intro.ename': 'YOUR NAME',
+    'intro.say': '想到什么，就做下来。', 'intro.hint': '点击或按任意键进入',
     'site.mark': 'YOUR NAME — PERSONAL BOARD · EST. 2026',
     'badge.name': '你的名字', 'badge.ename': 'YOUR NAME',
     'cal.hint': '往下撕，看看我的计划 ↓',
@@ -325,7 +327,9 @@ const I18N = {
     'contact.h': 'CONTACT · 联系我', 'contact.copy': '点邮箱复制', 'contact.copied': '邮箱已复制 ✓ 等你来信',
   },
   en: {
-    'site.mark': 'YOUR NAME — PERSONAL BOARD · EST. 2026',
+    'intro.name': 'YOUR NAME', 'intro.ename': '你的名字',
+    'intro.say': 'Whatever comes to mind, make it.', 'intro.hint': 'Click or press any key to enter',
+    'site.mark':'YOUR NAME — PERSONAL BOARD · EST. 2026',
     'badge.name': 'YOUR NAME', 'badge.ename': '你的名字',
     'cal.hint': 'Tear for my plans ↓',
     'cal.plans': "PLANS · WHAT'S NEXT", 'cal.restore': '↺ Stick it back',
