@@ -133,15 +133,16 @@ function render() {
     const m = k.match(/^([a-z]+)(\d?)$/);
     felt.appendChild(place($(T[m[1]](+m[2] || 0)), x, y, r));
   }
-  if (!lany) lany = lanyInit();
-  felt.appendChild(lanyardBox());
   felt.appendChild($(LO.lamp ? `<div class="lamp"></div>` : `<div class="softlight"></div>`));
   felt.appendChild($(`<div class="grain"></div>`));
+  /* 挂绳放在整个画布上而不是毛毡板里，工牌才能甩到板子外面 */
+  /* 工牌挂绳：三维画布盖在整个画布上，挂点换算成画布像素 */
+  const o = feltOrigin();
+  Lanyard.mount(stage, { x: LO.hook[0] + o.x, y: LO.hook[1] + o.y });
   stage.appendChild(place($(flip()), ...LO.flip));
   stage.appendChild(place($(guide()), ...LO.guide));
   tick(true);
   bindCalendar();
-  bindLanyard();
 }
 
 /* ---------- 时钟：按当天累计秒数转，避免 59→0 时指针倒转 ---------- */
@@ -236,152 +237,11 @@ stage.addEventListener('wheel', (e) => {
   setVolume(Math.round((cur + (e.deltaY < 0 ? 1 : -1) / VOL_STEPS) * VOL_STEPS) / VOL_STEPS);
 }, { passive: false });
 
-/* ---------- 工牌挂绳：绳子是一串有重量的点，相邻两点之间保持一段固定长度；拖动时绳子会被拉长，松手后按重力摆回并慢慢停下 ---------- */
-const LANY = { n: 10, len: 200, g: 1400, damp: 0.992, sub: 4, iters: 14, maxV: 800 };
-let lany = null;   // { pts:[{x,y,px,py}], drag:null | {...}, running:false }
-
-function lanyInit() {
-  const [hx, hy] = LO.hook, seg = LANY.len / LANY.n, pts = [];
-  for (let i = 0; i <= LANY.n; i++) pts.push({ x: hx, y: hy + i * seg, px: hx, py: hy + i * seg });
-  const s = { pts, top: hy, drag: null, running: false };
-  for (let i = 0; i < 90; i++) lanyStep(s, 1 / 60);   // 先沉降到静止，打开页面时不乱晃
-  return s;
-}
-
-/* 物理一步：先按重力和惯性移动每个点，再把相邻点拉回原来的长度（多次迭代，拉伸会慢慢回到原长）
-   返回这一步里最快的点的速度，用来判断是否已经停下 */
-function lanyStep(s, dt) {
-  const { pts, top, drag } = s, seg = LANY.len / LANY.n, last = pts.length - 1, h = dt / LANY.sub;
-  let maxV = 0;
-  for (let q = 0; q < LANY.sub; q++) {
-    for (let i = 1; i <= last; i++) {
-      if (drag && i === last) continue;   // 工牌被手拿着时，末端跟着指针走
-      const p = pts[i], vx = (p.x - p.px) * LANY.damp, vy = (p.y - p.py) * LANY.damp;
-      p.px = p.x; p.py = p.y;
-      p.x += vx; p.y += vy + LANY.g * h * h;
-    }
-    for (let k = 0; k < LANY.iters; k++) {
-      for (let i = 0; i < last; i++) {
-        const a = pts[i], b = pts[i + 1], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-6;
-        const f = (d - seg) / d;
-        const fa = i === 0, fb = drag && i + 1 === last;   // 挂点和被拿着的末端不动
-        const wa = fa ? 0 : fb ? 1 : 0.5, wb = fb ? 0 : fa ? 1 : 0.5;
-        a.x += dx * f * wa; a.y += dy * f * wa;
-        b.x -= dx * f * wb; b.y -= dy * f * wb;
-      }
-      for (let i = 1; i <= last; i++) pts[i].y = Math.max(pts[i].y, top + 2);   // 绳子不能翻到挂点上面去
-    }
-    maxV = 0;
-    for (let i = 1; i <= last; i++) maxV = Math.max(maxV, Math.abs(pts[i].x - pts[i].px), Math.abs(pts[i].y - pts[i].py));
-  }
-  return maxV;
-}
-
-/* 把指针位置换算成画布内部坐标：毛毡板实际显示的宽度 / 它原来的宽度，就是画布的缩放比例 */
-const feltLocal = (e) => {
-  const felt = stage.querySelector('.felt'), r = felt.getBoundingClientRect(), s = r.width / felt.offsetWidth;
-  return { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s };
+/* 毛毡板左上角在画布里的位置（挂点要换算到这里） */
+const feltOrigin = () => {
+  const sr = stage.getBoundingClientRect(), fr = stage.querySelector('.felt').getBoundingClientRect(), s = sr.width / stage.offsetWidth;
+  return { x: (fr.left - sr.left) / s, y: (fr.top - sr.top) / s };
 };
-
-/* 挂绳：绳子画在毛毡板上方一整层里，工牌是绳子末端挂着的一个元素，两者每帧按物理结果摆放 */
-const lanyardBox = () => {
-  const [hx, hy] = LO.hook;
-  return $(`<div class="lany">
-    <svg><path id="lanyRope" class="rope" d=""/><text><textPath href="#lanyRope" startOffset="10">CURIOUS · ABOUT · CURIOUS</textPath></text></svg>
-    <div class="hook" style="left:${hx - 8}px;top:${hy - 8}px"></div>
-    <div class="lcard" tabindex="0" role="button" aria-label="${t('badge.aria')}">
-      <div class="card"><div class="band"><div class="slot"></div></div>
-        <div class="row"><span>No.001</span><span>VISITOR PASS</span></div>
-        <div class="photo">${person}</div>
-        <div class="sticker">STAY<br>CURI<br>OUS</div>
-        <div class="name">${t('badge.name')}</div><div class="ename">${t('badge.ename')}</div>
-        <div class="role">Generalist · Maker</div><div class="barcode"></div></div>
-      <div class="clip"></div>
-    </div>
-  </div>`);
-};
-
-/* 把物理状态画到页面上：绳子是一条折线，工牌挂在绳子末端，旋转角度取末端那一节绳子的方向 */
-function lanyDraw() {
-  const rope = stage.querySelector('#lanyRope'), card = stage.querySelector('.lcard');
-  if (!rope || !card || !lany) return;
-  const pts = lany.pts, last = pts.length - 1;
-  rope.setAttribute('d', pts.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' '));
-  const a = pts[last], b = pts[last - 1];
-  const deg = Math.atan2(-(a.x - b.x), a.y - b.y) * 180 / Math.PI;   // 工牌的「下」朝着绳子走的方向
-  card.style.transform = `translate(${(a.x - 100).toFixed(1)}px, ${a.y.toFixed(1)}px) rotate(${deg.toFixed(2)}deg)`;
-}
-
-/* 物理循环：没有在动的时候自动停掉，拖动或松手时再叫醒 */
-let lanyLast = 0;
-function lanyWake() {
-  if (lany.running) return;
-  lany.running = true;
-  lanyLast = performance.now();
-  requestAnimationFrame(lanyTick);
-}
-function lanyTick(now) {
-  const dt = Math.min(1 / 30, (now - lanyLast) / 1000);
-  lanyLast = now;
-  const v = lanyStep(lany, dt || 1 / 60);
-  lanyDraw();
-  if (lany.drag || v > 0.01) requestAnimationFrame(lanyTick);
-  else lany.running = false;
-}
-
-function bindLanyard() {
-  const box = stage.querySelector('.lany'), card = box.querySelector('.lcard'), felt = stage.querySelector('.felt');
-  box.querySelector('svg').setAttribute('viewBox', `0 0 ${felt.offsetWidth} ${felt.offsetHeight}`);
-  lanyDraw();
-  card.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    const p = feltLocal(e), tip = lany.pts[lany.pts.length - 1];
-    lany.drag = { ox: p.x - tip.x, oy: p.y - tip.y, sx: p.x, sy: p.y, lx: tip.x, ly: tip.y, lt: performance.now(), vx: 0, vy: 0, moved: false };
-    card.setPointerCapture(e.pointerId);
-    card.classList.add('grabbing');
-    lanyWake();
-  });
-  card.addEventListener('pointermove', (e) => {
-    const dr = lany.drag;
-    if (!dr) return;
-    const p = feltLocal(e);
-    /* 移动不到 6 个画布像素不算拖动，手一抖不会把工牌甩起来 */
-    if (!dr.moved) {
-      if (Math.hypot(p.x - dr.sx, p.y - dr.sy) < 6) return;
-      dr.moved = true;
-    }
-    const now = performance.now(), tx = p.x - dr.ox, ty = p.y - dr.oy, dt = Math.max(0.008, (now - dr.lt) / 1000);
-    /* 记下指针的速度（平滑一下），松手时用来甩出去 */
-    dr.vx = dr.vx * 0.5 + 0.5 * (tx - dr.lx) / dt;
-    dr.vy = dr.vy * 0.5 + 0.5 * (ty - dr.ly) / dt;
-    dr.lx = tx; dr.ly = ty; dr.lt = now;
-    const tip = lany.pts[lany.pts.length - 1];
-    tip.x = tx; tip.y = ty;
-    lanyDraw();
-  });
-  const release = () => {
-    const dr = lany.drag;
-    if (!dr) return;
-    lany.drag = null;
-    card.classList.remove('grabbing');
-    /* 没有拖动就是轻点：进入「关于我」 */
-    if (!dr.moved) { go('about.html'); return; }
-    const tip = lany.pts[lany.pts.length - 1], lim = LANY.maxV;
-    /* 停在那里超过 90 毫秒才松手，说明已经不再甩了，就不给速度 */
-    const still = performance.now() - dr.lt > 90;
-    /* 甩出的力度打六折，免得工牌一松手就甩到挂点上面去 */
-    const vx = still ? 0 : 0.6 * Math.max(-lim, Math.min(lim, dr.vx)), vy = still ? 0 : 0.6 * Math.max(-lim, Math.min(lim, dr.vy));
-    tip.px = tip.x - vx / 60; tip.py = tip.y - vy / 60;   // 把速度交给物理，松手后会顺着甩出去再弹回
-    lanyWake();
-  };
-  card.addEventListener('pointerup', release);
-  card.addEventListener('pointercancel', release);
-  /* 键盘：Tab 选中后按回车或空格，同样进入「关于我」 */
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go('about.html'); }
-  });
-  lanyWake();
-}
 
 ACT.howto = () => modal(`<h3>${t('howto.title')}</h3><ul>${t('howto.items').map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>`);
 
