@@ -95,3 +95,6 @@ body:not(.en) .receipt .rsub,body:not(.en) .item span:last-child,body:not(.en) .
 .now{left:1230px;top:752px;width:236px;height:196px;--r:-3deg;background:#F2D06B;padding:30px 24px;
   font-family:var(--hand-cn);font-size:21px;line-height:1.45;color:#3a2e1c;transition:transform .3s var(--ease)}
 .now:hover{transform:rotate(1deg) scale(1.04)}
+
+/* 工牌三维画布：盖在整个舞台上，所以拉出去时会压在别的卡片上面 */
+.lany3d{position:absolute;left:0;top:0;width:1600px;height:1000px;pointer-events:none;z-index:60}

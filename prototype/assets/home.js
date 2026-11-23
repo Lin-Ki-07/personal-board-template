@@ -13,6 +13,14 @@ const person = `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="
 /* ---------- 物件模板 ---------- */
 const T = {
   dymo: () => `<div class="obj dymo">CURIOUS ABOUT THE WORLD.</div>`,
+  badge: () => `<div class="obj badge hot" ${href('about.html')}><div class="hook"></div>
+    <div class="strap"><span>CURIOUS · ABOUT · THE · WORLD · CURIOUS · ABOUT</span></div><div class="clip"></div>
+    <div class="card"><div class="band"><div class="slot"></div></div>
+      <div class="row"><span>No.001</span><span>VISITOR PASS</span></div>
+      <div class="photo">${person}</div>
+      <div class="sticker">STAY<br>CURI<br>OUS</div>
+      <div class="name">${t('badge.name')}</div><div class="ename">${t('badge.ename')}</div>
+      <div class="role">Generalist · Maker</div><div class="barcode"></div></div></div>`,
   shelf: () => `<div class="obj shelf"><div class="jar"></div><div class="plant">
       <i style="left:6px;transform:rotate(-24deg)"></i><i style="left:14px;height:42px"></i><i style="left:22px;transform:rotate(22deg)"></i></div><div class="board"></div></div>`,
   phones: () => `<div class="obj phones${player.on ? ' playing' : ''}" ${act('music')} aria-label="${t('phones.idle')}"><div class="hook"></div>
@@ -101,22 +109,22 @@ const guide = () => `<div class="obj flip guide" ${act('howto')}><div class="nai
 
 /* ---------- 三种布局（毛毡内坐标） ---------- */
 const LO = {
-  '1': { frame: [90, 80, 1420, 840], hook: [162, 34], mark: [92, 40], flip: [1522, 96], guide: [1512, 780],
+  '1': { frame: [90, 80, 1420, 840], mark: [92, 40], flip: [1522, 96], guide: [1512, 780],
     peg: [30, 30, 380, 728],
-    items: [['dymo', 490, 44, -2], ['shelf', 262, 150, 0], ['phones', 236, 470, -4], ['clock', 48, 568, 0],
+    items: [['dymo', 490, 44, -2], ['badge', 62, 32, 0], ['shelf', 262, 150, 0], ['phones', 236, 470, -4], ['clock', 48, 568, 0],
       ['pola0', 470, 130, -4], ['pola1', 672, 118, 3], ['pola2', 486, 392, 2], ['pola3', 680, 404, -3], ['ktag', 540, 676, -2],
       ['notes', 892, 110, 2], ['env', 880, 476, -3], ['cal', 1146, 52, 0], ['sn0', 1132, 346, -5], ['sn1', 1238, 418, 4], ['sn2', 1162, 500, 3], ['pad', 1220, 612, -2]] },
-  '2': { frame: [110, 90, 1380, 820], hook: [170, 120], mark: [112, 46], flip: [1508, 104], guide: [1504, 768],
+  '2': { frame: [110, 90, 1380, 820], mark: [112, 46], flip: [1508, 104], guide: [1504, 768],
     panel: [884, 36, 458, 716],
-    items: [['dymo', 44, 40, 0], ['phones', 318, 128, 0], ['clock', 328, 428, 0],
+    items: [['dymo', 44, 40, 0], ['badge', 70, 118, 0], ['phones', 318, 128, 0], ['clock', 328, 428, 0],
       ['pola0', 512, 110, 0], ['pola1', 700, 110, 0], ['pola2', 512, 404, 0], ['pola3', 700, 404, 0], ['ktag', 556, 690, 0],
       ['cal', 900, 66, 0], ['notes', 1100, 62, 1], ['env', 910, 382, -1], ['sn0', 1220, 384, -4], ['sn1', 924, 602, 3], ['sn2', 1062, 616, -3], ['pad', 1196, 600, 2]] },
-  '3': { frame: [80, 70, 1420, 860], hook: [1132, 32], mark: [82, 30], flip: [1514, 90], guide: [1508, 790],
+  '3': { frame: [80, 70, 1420, 860], mark: [82, 30], flip: [1514, 90], guide: [1508, 790],
     peg: [996, 28, 346, 748], lamp: true,
     items: [['dymo', 46, 40, -3], ['pola0', 60, 120, -5], ['pola1', 258, 104, 3], ['pola2', 96, 388, 4], ['pola3', 300, 372, -2], ['ktag', 150, 654, 3],
       ['cal', 520, 56, 2], ['clock', 746, 64, 0], ['notes', 512, 372, -3], ['env', 740, 560, 4],
       ['sn0', 770, 286, -6], ['sn1', 866, 330, 5], ['pad', 790, 420, -3], ['sn2', 436, 668, -4],
-      ['shelf', 1196, 140, 0], ['phones', 1158, 470, 5]] },
+      ['badge', 1032, 30, 0], ['shelf', 1196, 140, 0], ['phones', 1158, 470, 5]] },
 }[v];
 
 const place = (el, x, y, r) => { el.style.left = x + 'px'; el.style.top = y + 'px'; if (r) el.style.setProperty('--r', r + 'deg'); return el; };
@@ -135,10 +143,6 @@ function render() {
   }
   felt.appendChild($(LO.lamp ? `<div class="lamp"></div>` : `<div class="softlight"></div>`));
   felt.appendChild($(`<div class="grain"></div>`));
-  /* 挂绳放在整个画布上而不是毛毡板里，工牌才能甩到板子外面 */
-  /* 工牌挂绳：三维画布盖在整个画布上，挂点换算成画布像素 */
-  const o = feltOrigin();
-  Lanyard.mount(stage, { x: LO.hook[0] + o.x, y: LO.hook[1] + o.y });
   stage.appendChild(place($(flip()), ...LO.flip));
   stage.appendChild(place($(guide()), ...LO.guide));
   tick(true);
@@ -236,12 +240,6 @@ stage.addEventListener('wheel', (e) => {
   const a = player.audio, cur = a.muted ? 0 : a.volume;
   setVolume(Math.round((cur + (e.deltaY < 0 ? 1 : -1) / VOL_STEPS) * VOL_STEPS) / VOL_STEPS);
 }, { passive: false });
-
-/* 毛毡板左上角在画布里的位置（挂点要换算到这里） */
-const feltOrigin = () => {
-  const sr = stage.getBoundingClientRect(), fr = stage.querySelector('.felt').getBoundingClientRect(), s = sr.width / stage.offsetWidth;
-  return { x: (fr.left - sr.left) / s, y: (fr.top - sr.top) / s };
-};
 
 ACT.howto = () => modal(`<h3>${t('howto.title')}</h3><ul>${t('howto.items').map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>`);
 

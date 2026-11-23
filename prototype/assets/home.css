@@ -35,6 +35,15 @@ body.v2 .felt::before{opacity:.35}
 /* ---------- 标签机胶带 ---------- */
 body.v3 .dymo{background-color:#8f2f22}
 
+/* ---------- 工牌 ---------- */
+.badge{width:200px}
+.badge .hook{left:92px;top:-6px}
+.strap{margin:0 auto;width:26px;height:168px;background:#2f4a3c;border-left:2px solid #24392e;border-right:2px solid #24392e;
+  display:flex;justify-content:center;overflow:hidden}
+body.v3 .strap{background:#8f2f22;border-color:#6e2219}
+.strap span{writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;font-weight:bold;letter-spacing:3px;color:#e8dcc4;white-space:nowrap;padding-top:16px}
+.clip{margin:-2px auto 0;width:30px;height:30px;border-radius:4px 4px 8px 8px;background:linear-gradient(90deg,#7c5a26,#e6c983 45%,#8a6629);position:relative}
+.clip::after{content:"";position:absolute;left:10px;top:22px;width:10px;height:14px;border:3px solid #b8954f;border-top:none;border-radius:0 0 6px 6px}
 .card{margin-top:6px;width:200px;height:286px;background:var(--paper);border-radius:12px;position:relative;overflow:hidden;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.08), inset 0 0 0 7px rgba(255,255,255,.4)}
 .card::after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(125deg,rgba(255,255,255,.5),transparent 35%,transparent 70%,rgba(255,255,255,.18));pointer-events:none}
@@ -163,9 +172,13 @@ body{--bg:var(--wall)}
 .notes .s1{transition:transform .3s var(--ease)}
 .notes.hot:hover .s1{transform:rotate(-.5deg) translateY(-6px)}
 
-/* 工牌挂绳：三维画布盖在整个画布上，见 lanyard.js */
-.lany3d{position:absolute;left:0;top:0;width:1600px;height:1000px;pointer-events:none;z-index:4}
-.flip{z-index:5}
+/* 工牌：悬停时晃一晃 */
+.badge{transform-origin:100px 0}
+.badge.hot:hover,.badge.hot:focus-visible{transform:rotate(var(--r,0deg));animation:swing 1.4s ease-in-out}
+@keyframes swing{
+  20%{transform:rotate(calc(var(--r,0deg) + 4deg))}
+  45%{transform:rotate(calc(var(--r,0deg) - 3deg))}
+  70%{transform:rotate(calc(var(--r,0deg) + 1.5deg))}}
 
 /* 便利贴：只悬停，不点击 */
 .sn{transition:transform .3s var(--ease)}

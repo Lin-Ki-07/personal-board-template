@@ -7,9 +7,9 @@ const LANY_PARAMS = { gravity: 1, damping: 0.75, elasticity: 0.3, breeze: 0.85, 
 const LANY = {
   U: 127,                 // 1 个世界单位 = 127 像素，让物理数值和源代码一致
   JOINTS: 4,
-  REST: 200 / 127 / 4,    // 绳子总长 200 像素，平均分成 4 段
-  CARD_W: 1.6, CARD_H: 2.25,
-  BAND: 0.36,             // 绳子宽度基准（再乘 strapWidth）
+  REST: 124 / 127 / 4,    // 绳长约 124 像素（挂点到卡片顶边）
+  CARD_W: 270 / 127, CARD_H: 387 / 127,   // 卡片 270x387，是原来工牌的 90%
+  BAND: 27 / 127,       // 绳子宽 27 像素
   NODE_WEIGHT: 1 / 0.05,
   MAX_STEP: 1 / 960,
   ITERATIONS: 2,
@@ -24,7 +24,7 @@ const LANY_TEXT = {
   en: { name: 'YOUR NAME', ename: '你的名字', role: 'Generalist · Maker', band: 'CURIOUS · ABOUT · THE · WORLD · ' }
 };
 
-const LANY_COLORS = { paper: '#F8F3E8', mustard: '#D9A441', red: '#B5462F', strap: '#2f4a3c', strapInk: '#e8dcc4' };
+const LANY_COLORS = { paper: '#F6F0E4', mustard: '#D9A441', red: '#B5462F', blue: '#2E5A88', ink: '#2a2420', strap: '#2f4a3c', strapDark: '#24392e', strapInk: '#e8dcc4', mute: '#4b3f33' };
 
 const lanyClamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const lanyMix = (a, b, t) => a + (b - a) * t;
@@ -71,7 +71,7 @@ const lanyCreateSim = (anchor) => {
       inverseInertia: new THREE.Vector3(12 / (h * h + t * t), 12 / (w * w + t * t), 12 / (w * w + h * h)),
       hang: new THREE.Vector3(0, h / 2, 0)   // 绳子挂在卡片顶边正中间
     },
-    grab: null, twist: 0, twistRaw: 0
+    grab: null, twist: 0, twistRaw: 0, turn: 0
   };
   lanyPlaceHanging(sim);
   return sim;
@@ -92,7 +92,7 @@ const lanyPlaceHanging = (sim) => {
   body.angular.set(0, 0, 0);
   for (let i = 0; i <= LANY.JOINTS; i++) { previous[i].copy(nodes[i]); velocities[i].set(0, 0, 0); }
   sim.lengths.fill(sim.rest);
-  sim.twist = 0; sim.twistRaw = 0;
+  sim.twist = 0; sim.twistRaw = 0; sim.turn = 0;
 };
 
 const lanyInvInertia = (body, vector, out) => {
@@ -205,7 +205,7 @@ const lanyStepSim = (sim, dt, p, time) => {
     }
     if (!grab) {
       const spin = body.angular.dot(up);
-      body.angular.addScaledVector(up, (30 * (0 - sim.twist) - 3 * spin) * h);
+      body.angular.addScaledVector(up, (30 * (sim.turn - sim.twist) - 3 * spin) * h);
     }
     body.velocity.y -= p.gravity * h;
     body.velocity.x += windX * 0.35 * h;
@@ -243,67 +243,98 @@ const lanyStepSim = (sim, dt, p, time) => {
 };
 
 /* ---------- 画面：卡片贴图、绳子、三维场景 ---------- */
+/* 工牌正面：按原来 HTML 工牌的排版画（300x430 的原始坐标，画布放大后贴到卡片上） */
 const lanyPaintCard = (canvas, lang) => {
-  const S = canvas.width / 200, ctx = canvas.getContext('2d'), T = LANY_TEXT[lang] || LANY_TEXT.zh;
+  const S = canvas.width / 300, ctx = canvas.getContext('2d'), T = LANY_TEXT[lang] || LANY_TEXT.zh, C = LANY_COLORS;
   ctx.setTransform(S, 0, 0, S, 0, 0);
-  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); ctx.closePath(); };
-  ctx.fillStyle = LANY_COLORS.paper;
-  ctx.fillRect(0, 0, 200, 286);
-  ctx.fillStyle = LANY_COLORS.mustard;
-  ctx.fillRect(0, 0, 200, 52);
-  ctx.fillStyle = '#5a4630';
-  rr(80, 9, 40, 9, 4.5); ctx.fill();
-  ctx.fillStyle = '#4b3f33';
-  ctx.font = 'bold 11px "Courier New", monospace';
-  ctx.textBaseline = 'alphabetic';
-  ctx.textAlign = 'left'; ctx.fillText('No.001', 14, 40);
-  ctx.textAlign = 'right'; ctx.fillText('VISITOR PASS', 186, 40);
-  ctx.textAlign = 'left';
-  const grad = ctx.createLinearGradient(0, 64, 0, 196);
-  grad.addColorStop(0, '#d8cdbb'); grad.addColorStop(1, '#a8977f');
-  ctx.fillStyle = grad; rr(40, 64, 120, 132, 6); ctx.fill();
-  ctx.save(); rr(40, 64, 120, 132, 6); ctx.clip();
+  ctx.clearRect(0, 0, 300, 430);
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+  /* 纸色底 + 白色内边 */
+  rr(0, 0, 300, 430, 16); ctx.fillStyle = C.paper; ctx.fill();
+  ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,255,255,.45)'; rr(4, 4, 292, 422, 13); ctx.stroke();
+  /* 芥末黄抬头 + 挂夹的小孔 */
+  ctx.save(); rr(0, 0, 300, 430, 16); ctx.clip(); ctx.fillStyle = C.mustard; ctx.fillRect(0, 0, 300, 78); ctx.restore();
+  ctx.fillStyle = '#5a4630'; rr(118, 14, 64, 12, 6); ctx.fill();
+  ctx.fillStyle = C.ink; ctx.textBaseline = 'alphabetic';
+  ctx.font = 'bold 14px "Courier New", monospace';
+  ctx.textAlign = 'left'; ctx.fillText('No.001', 20, 58);
+  ctx.textAlign = 'right'; ctx.fillText('VISITOR PASS', 280, 58);
+  /* 照片框：白边 + 人物剪影 */
+  ctx.fillStyle = '#fff'; rr(60, 96, 180, 196, 8); ctx.fill();
+  const g = ctx.createLinearGradient(0, 100, 0, 288);
+  g.addColorStop(0, '#d8cdbb'); g.addColorStop(1, '#a8977f');
+  ctx.fillStyle = g; rr(64, 100, 172, 188, 6); ctx.fill();
+  ctx.save(); rr(64, 100, 172, 188, 6); ctx.clip();
+  ctx.translate(60, 112); ctx.scale(1.5, 1.5);
   ctx.fillStyle = '#6d5c48';
-  ctx.beginPath(); ctx.arc(100, 110, 24, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(100, 200, 62, 46, 0, Math.PI, 0); ctx.fill();
+  ctx.beginPath(); ctx.arc(60, 48, 24, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(14, 120); ctx.bezierCurveTo(18, 86, 40, 76, 60, 76); ctx.bezierCurveTo(80, 76, 102, 86, 106, 120); ctx.closePath(); ctx.fill();
   ctx.restore();
-  ctx.fillStyle = LANY_COLORS.red;
-  ctx.beginPath(); ctx.arc(162, 172, 22, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#f6e9d3';
-  ctx.font = 'bold 8px "Courier New", monospace'; ctx.textAlign = 'center';
-  ctx.fillText('STAY', 162, 169); ctx.fillText('CURI', 162, 178); ctx.fillText('OUS', 162, 187);
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#2a2420';
-  ctx.font = 'bold 20px "Microsoft YaHei", "PingFang SC", sans-serif';
-  ctx.fillText(T.name, 100, 222);
-  ctx.font = '11px "Courier New", monospace';
-  ctx.fillText(T.ename, 100, 241);
-  ctx.font = 'italic 13px "Ink Free", "Segoe Script", cursive';
-  ctx.fillStyle = LANY_COLORS.red;
-  ctx.fillText(T.role, 100, 262);
-  ctx.fillStyle = '#2a2420';
-  for (let x = 50; x < 150; x += 3) ctx.fillRect(x, 266, x % 6 ? 1 : 2, 12);
+  /* 红色圆贴纸 */
+  ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(244, 258, 32, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f6e9d3'; ctx.font = 'bold 11px "Courier New", monospace'; ctx.textAlign = 'center';
+  ['STAY', 'CURI', 'OUS'].forEach((w, i) => ctx.fillText(w, 244, 250 + i * 12));
+  /* 姓名、英文名、职位 */
+  ctx.fillStyle = C.ink; ctx.textAlign = 'center';
+  ctx.font = 'bold 30px "Microsoft YaHei", "PingFang SC", sans-serif';
+  ctx.letterSpacing = '6px'; ctx.fillText(T.name, 153, 332); ctx.letterSpacing = '0px';
+  ctx.font = '14px "Courier New", monospace'; ctx.globalAlpha = 0.7;
+  ctx.letterSpacing = '4px'; ctx.fillText(T.ename, 152, 358); ctx.letterSpacing = '0px'; ctx.globalAlpha = 1;
+  ctx.font = 'italic 18px "Ink Free", "Segoe Script", cursive'; ctx.fillStyle = C.red;
+  ctx.fillText(T.role, 150, 382);
+  /* 条形码 */
+  ctx.fillStyle = C.ink;
+  for (let x = 75; x < 225; x += 3) ctx.fillRect(x, 400, x % 6 ? 1 : 2, 16);
 };
 
+/* 工牌背面：蓝色抬头 + 拾到请联系 + 血型 / 充电 / 紧急联系，内容取 ABOUT.back */
+const lanyPaintBack = (canvas, lang) => {
+  const S = canvas.width / 300, ctx = canvas.getContext('2d'), C = LANY_COLORS;
+  const L = (o) => (typeof o === 'string' ? o : (o[lang] ?? o.zh));
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  ctx.clearRect(0, 0, 300, 430);
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+  rr(0, 0, 300, 430, 16); ctx.fillStyle = C.paper; ctx.fill();
+  ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,255,255,.45)'; rr(4, 4, 292, 422, 13); ctx.stroke();
+  ctx.save(); rr(0, 0, 300, 430, 16); ctx.clip(); ctx.fillStyle = C.blue; ctx.fillRect(0, 0, 300, 78); ctx.restore();
+  ctx.fillStyle = '#5a4630'; rr(118, 14, 64, 12, 6); ctx.fill();
+  ctx.fillStyle = C.red; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = 'bold 12px "Courier New", monospace'; ctx.letterSpacing = '2px';
+  ctx.fillText(lang === 'en' ? 'IF FOUND · PLEASE RETURN' : '拾到请联系', 26, 118);
+  ctx.letterSpacing = '0px';
+  ctx.fillStyle = 'rgba(181,70,47,.5)'; ctx.fillRect(26, 126, 248, 2);
+  let y = 128;
+  ABOUT.back.forEach(([k, v]) => {
+    ctx.fillStyle = C.mute; ctx.globalAlpha = 0.6; ctx.font = '10px "Courier New", monospace'; ctx.letterSpacing = '2px';
+    ctx.fillText(L(k), 26, y + 14); ctx.letterSpacing = '0px'; ctx.globalAlpha = 1;
+    ctx.fillStyle = C.ink; ctx.font = '15px "Microsoft YaHei", "PingFang SC", sans-serif';
+    ctx.fillText(L(v), 26, y + 32);
+    ctx.fillStyle = 'rgba(70,100,140,.22)'; ctx.fillRect(26, y + 46, 248, 1);
+    y += 46;
+  });
+  ctx.save(); ctx.translate(150, 372); ctx.rotate(-4 * Math.PI / 180);
+  ctx.fillStyle = C.blue; ctx.textAlign = 'center'; ctx.font = 'italic 30px "Ink Free", "Segoe Script", cursive';
+  ctx.fillText('Your Name', 0, 0); ctx.restore();
+  ctx.fillStyle = C.ink;
+  for (let x = 75; x < 225; x += 3) ctx.fillRect(x, 400, x % 6 ? 1 : 2, 16);
+};
+
+/* 绳子带子：深绿色，两边一圈深色边，中间印着 CURIOUS · ABOUT（和原来的 strap 一样） */
 const lanyPaintStrap = (canvas, lang) => {
-  const ctx = canvas.getContext('2d'), T = LANY_TEXT[lang] || LANY_TEXT.zh;
-  ctx.fillStyle = LANY_COLORS.strap;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = LANY_COLORS.strapInk;
-  ctx.font = 'bold 22px "Courier New", monospace';
-  ctx.textBaseline = 'middle';
-  const step = 26;
-  for (let y = 0; y < canvas.height + step; y += step) {
-    ctx.save();
-    ctx.translate(canvas.width / 2, y);
-    ctx.rotate(Math.PI / 2);
-    ctx.textAlign = 'center';
-    ctx.fillText(T.band.replace(/ · $/, ''), 0, 0);
+  const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+  ctx.fillStyle = LANY_COLORS.strap; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = LANY_COLORS.strapDark; ctx.fillRect(0, 0, W * 0.06, H); ctx.fillRect(W * 0.94, 0, W * 0.06, H);
+  ctx.fillStyle = LANY_COLORS.strapInk; ctx.font = 'bold 18px "Courier New", monospace';
+  ctx.letterSpacing = '3px'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  for (let y = 60; y < H; y += 250) {
+    ctx.save(); ctx.translate(W / 2, y); ctx.rotate(Math.PI / 2);
+    ctx.fillText('CURIOUS · ABOUT', 0, 0);
     ctx.restore();
   }
+  ctx.letterSpacing = '0px';
 };
 
-const lanyMakeCardGeometry = () => {
+const lanyCardShape = () => {
   const { CARD_W: w, CARD_H: h } = LANY;
   const r = 0.12;
   const shape = new THREE.Shape();
@@ -312,11 +343,13 @@ const lanyMakeCardGeometry = () => {
   shape.lineTo(x + w, y + h - r); shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
   shape.lineTo(x + r, y + h); shape.quadraticCurveTo(x, y + h, x, y + h - r);
   shape.lineTo(x, y + r); shape.quadraticCurveTo(x, y, x + r, y);
-  const geo = new THREE.ExtrudeGeometry(shape, { depth: LANY.THICK, bevelEnabled: false, curveSegments: 12 });
-  /* 贴图坐标按卡片的 0..1 重新算，正面和背面都用同一张图 */
-  const pos = geo.getAttribute('position'), uv = geo.getAttribute('uv');
-  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + w / 2) / w, (pos.getY(i) + h / 2) / h);
-  uv.needsUpdate = true;
+  return shape;
+};
+
+const lanyMakeCardGeometry = () => {
+  const geo = new THREE.ExtrudeGeometry(lanyCardShape(), { depth: LANY.THICK, bevelEnabled: false, curveSegments: 12 });
+  /* 侧边只用边色，不需要贴图坐标 */
+  geo.translate(0, 0, -LANY.THICK / 2);
   return geo;
 };
 
@@ -332,26 +365,24 @@ const lanyMakeBandGeometry = (count) => {
 };
 
 /* 把绳子画成一条带子：沿着 4 段绳子的节点走一条平滑曲线 */
+/* 把绳子画成一条带子：沿着 4 段绳子的节点直接取点（不用曲线，避免算出 NaN） */
 const lanyUpdateBand = (state) => {
-  const { sim, band, points, sides, camera, curve, controls, mouth, tuck } = state;
-  const hang = sim.nodes[LANY.JOINTS];
-  const reach = 0.12;
-  let guide = LANY.JOINTS - 1;
-  while (guide > 0 && sim.nodes[guide].distanceTo(hang) < reach * 1.1) guide--;
-  const axis = lanyScratch.a.subVectors(sim.nodes[guide], hang);
-  if (axis.lengthSq() < 1e-8) axis.set(0, 1, 0).applyQuaternion(sim.body.quaternion);
-  axis.normalize();
-  mouth.copy(hang).addScaledVector(axis, reach);
-  tuck.copy(hang).addScaledVector(axis, 0.05);
-  controls.length = 0;
-  for (let i = 0; i <= guide; i++) controls.push(sim.nodes[i]);
-  controls.push(mouth, tuck);
-  curve.points = controls.slice();
-  curve.updateArcLengths();
-  for (let i = 0; i < LANY.SAMPLES; i++) curve.getPointAt(i / (LANY.SAMPLES - 1), points[i]);
-  const width = LANY.BAND * LANY.strapWidth;
+  const { sim, band, points, sides, camera, clamp } = state;
+  const poly = sim.nodes;
+  const n = LANY.JOINTS;
+  const cum = [0];
+  for (let i = 1; i <= n; i++) cum.push(cum[i - 1] + poly[i].distanceTo(poly[i - 1]));
+  const total = Math.max(cum[n], 1e-6);
+  const width = LANY.BAND;
   const pos = band.geometry.getAttribute('position'), nor = band.geometry.getAttribute('normal'), uv = band.geometry.getAttribute('uv');
   const tangent = lanyScratch.c, toCam = lanyScratch.d, side = lanyScratch.e, facing = lanyScratch.f;
+  for (let i = 0; i < LANY.SAMPLES; i++) {
+    const t = (i / (LANY.SAMPLES - 1)) * total;
+    let k = 0;
+    while (k < n - 1 && cum[k + 1] < t) k++;
+    const f = lanyClamp((t - cum[k]) / Math.max(1e-9, cum[k + 1] - cum[k]), 0, 1);
+    points[i].lerpVectors(poly[k], poly[k + 1], f);
+  }
   for (let i = 0; i < LANY.SAMPLES; i++) {
     tangent.subVectors(points[Math.min(LANY.SAMPLES - 1, i + 1)], points[Math.max(0, i - 1)]);
     if (tangent.lengthSq() < 1e-12) tangent.set(0, -1, 0);
@@ -366,13 +397,12 @@ const lanyUpdateBand = (state) => {
       const k = i * 2 + c, off = (c - 0.5) * width;
       pos.setXYZ(k, p.x + side.x * off, p.y + side.y * off, p.z + side.z * off);
       nor.setXYZ(k, facing.x, facing.y, facing.z);
-      uv.setXY(k, c, i / (LANY.SAMPLES - 1) * 6);
+      uv.setXY(k, c, i / (LANY.SAMPLES - 1));
     }
   }
   pos.needsUpdate = true; nor.needsUpdate = true; uv.needsUpdate = true;
-  /* 夹子：贴在绳子顶端 */
-  state.clamp.position.copy(hang);
-  state.clamp.quaternion.setFromUnitVectors(lanyScratch.a.set(0, 1, 0), axis);
+  /* 夹子不再单独画，绳子直接连到卡片顶边 */
+  if (clamp) clamp.visible = false;
 };
 
 const Lanyard = {
@@ -381,7 +411,9 @@ const Lanyard = {
   /* 挂到画布上：hookPx 是挂点在画布里的像素坐标 */
   mount(stage, hookPx) {
     const s = this.state || this.create(stage);
-    if (!s) return null;   // 浏览器不支持 WebGL 时不显示工牌，页面其它部分照常
+    if (!s) return null;
+    this.state = s;   // 浏览器不支持 WebGL 时不显示工牌，页面其它部分照常
+    s.stage = stage;
     stage.appendChild(s.canvas);
     s.hookPx = hookPx;
     this.repaint();
@@ -409,9 +441,13 @@ const Lanyard = {
     const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-2.5, 4, 6); scene.add(key);
 
     const faceCanvas = document.createElement('canvas');
-    faceCanvas.width = 1000; faceCanvas.height = 1430;
+    faceCanvas.width = 1000; faceCanvas.height = 1433;
     const faceTex = new THREE.CanvasTexture(faceCanvas);
     faceTex.encoding = THREE.sRGBEncoding;
+    const backCanvas = document.createElement('canvas');
+    backCanvas.width = 1000; backCanvas.height = 1433;
+    const backTex = new THREE.CanvasTexture(backCanvas);
+    backTex.encoding = THREE.sRGBEncoding;
     const strapCanvas = document.createElement('canvas');
     strapCanvas.width = 128; strapCanvas.height = 512;
     const strapTex = new THREE.CanvasTexture(strapCanvas);
@@ -419,16 +455,27 @@ const Lanyard = {
     strapTex.wrapS = strapTex.wrapT = THREE.RepeatWrapping;
 
     const cardMat = new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.42, metalness: 0 });
-    const edgeMat = new THREE.MeshStandardMaterial({ color: 0xf1ead8, roughness: 0.5 });
-    const metal = new THREE.MeshStandardMaterial({ color: 0xd9dce2, metalness: 1, roughness: 0.2 });
-    const bandMat = new THREE.MeshStandardMaterial({ map: strapTex, roughness: 0.7, side: THREE.DoubleSide });
+    const edgeMat = new THREE.MeshStandardMaterial({ color: 0xf3ede2, roughness: 0.55 });
+    const metal = new THREE.MeshStandardMaterial({ color: 0xc9a255, metalness: 0.3, roughness: 0.45 });
+    const bandMat = new THREE.MeshStandardMaterial({ map: strapTex, roughness: 0.6, side: THREE.DoubleSide });
 
     const cardGroup = new THREE.Group();
     const cardGeo = lanyMakeCardGeometry();
-    const body = new THREE.Mesh(cardGeo, [cardMat, edgeMat]);
+    const body = new THREE.Mesh(cardGeo, edgeMat);
     cardGroup.add(body);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.014, 12, 40), metal);
-    ring.position.set(0, LANY.CARD_H / 2 - 0.1, 0.02);
+    const backMat = new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.42, metalness: 0 });
+    const faceGeo = new THREE.ShapeGeometry(lanyCardShape(), 12);
+    const fuv = faceGeo.getAttribute('uv'), fpos = faceGeo.getAttribute('position');
+    for (let i = 0; i < fpos.count; i++) fuv.setXY(i, (fpos.getX(i) + LANY.CARD_W / 2) / LANY.CARD_W, (fpos.getY(i) + LANY.CARD_H / 2) / LANY.CARD_H);
+    fuv.needsUpdate = true;
+    const front = new THREE.Mesh(faceGeo, cardMat);
+    front.position.z = LANY.THICK / 2 + 0.002;
+    const back = new THREE.Mesh(faceGeo, backMat);
+    back.rotation.y = Math.PI;
+    back.position.z = -(LANY.THICK / 2 + 0.002);
+    cardGroup.add(front, back);
+    const ring = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.3, 0.05), metal);
+    ring.position.set(0, LANY.CARD_H / 2 + 0.1, 0.02);
     cardGroup.add(ring);
     scene.add(cardGroup);
 
@@ -436,12 +483,13 @@ const Lanyard = {
     band.frustumCulled = false;
     scene.add(band);
     const clamp = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.09, 0.05), metal);
+    clamp.visible = false;
     scene.add(clamp);
 
     const anchor = new THREE.Vector3(0, 0, 0);
     const sim = lanyCreateSim(anchor);
     const state = {
-      canvas, renderer, scene, camera, cardGroup, body, ring, band, clamp, faceCanvas, faceTex,
+      canvas, renderer, scene, camera, cardGroup, body, ring, band, clamp, faceCanvas, faceTex, backCanvas, backTex,
       strapCanvas, strapTex, sim, cardMat, edgeMat, bandMat, cardGeo, bound: false, lang: null, hookPx: null,
       points: Array.from({ length: LANY.SAMPLES }, () => new THREE.Vector3()),
       sides: Array.from({ length: LANY.SAMPLES }, () => new THREE.Vector3()),
@@ -454,9 +502,17 @@ const Lanyard = {
     return state;
   },
 
+  /* 点一下：绳子带着工牌转半圈，正面和背面切换 */
+  flip() {
+    const s = this.state;
+    if (!s) return;
+    s.flipped = !s.flipped;
+    s.sim.turn = s.flipped ? Math.PI : 0;
+  },
+
   /* 把卡片和绳子的 3D 位置对齐到挂点 */
   placeAnchor(s) {
-    const k = LANY.U;
+    const k = LANY.U;   // 画布 1600 像素宽对应 1 个单位 × U
     const wx = (s.hookPx.x - 800) / k, wy = (500 - s.hookPx.y) / k;
     s.sim.anchor.set(wx, wy, 0);
     s.sim.nodes[0].copy(s.sim.anchor);
@@ -470,7 +526,9 @@ const Lanyard = {
     if (s.lang !== lang) {
       s.lang = lang;
       lanyPaintCard(s.faceCanvas, lang);
+      lanyPaintBack(s.backCanvas, lang);
       s.faceTex.needsUpdate = true;
+      s.backTex.needsUpdate = true;
       lanyPaintStrap(s.strapCanvas, lang);
       s.strapTex.needsUpdate = true;
     }
@@ -493,7 +551,6 @@ const Lanyard = {
       const dt = Math.min(1 / 30, Math.max(1 / 240, (now - (s.last || now)) / 1000));
       s.last = now;
       s.time += dt;
-      if (!s.canvas.isConnected) return;
       lanyStepSim(s.sim, dt, lanyPhysics(), s.time);
       const b = s.sim.body;
       if (!Number.isFinite(b.position.x + b.position.y + b.position.z + b.quaternion.w)) {
@@ -503,7 +560,7 @@ const Lanyard = {
       s.cardGroup.position.copy(b.position);
       s.cardGroup.quaternion.copy(b.quaternion);
       lanyUpdateBand(s);
-      s.renderer.render(s.scene, s.camera);
+      if (s.canvas.isConnected) s.renderer.render(s.scene, s.camera);
     };
     s.raf = requestAnimationFrame(frame);
   },
@@ -546,7 +603,10 @@ const Lanyard = {
       s.sim.grab = null;
       const p = s.press;
       s.press = null;
-      if (p && !p.moved && performance.now() - p.time < 450 && e.type === 'pointerup') go('about.html');
+      /* 轻点：在关于我页面就翻面，在首页就进入关于我 */
+      if (p && !p.moved && performance.now() - p.time < 450 && e.type === 'pointerup') {
+        if (document.body.classList.contains('about')) Lanyard.flip(); else go('about.html');
+      }
     };
     stage.addEventListener('pointerup', release, true);
     stage.addEventListener('pointercancel', release, true);
