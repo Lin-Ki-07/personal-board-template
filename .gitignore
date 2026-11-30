@@ -5,3 +5,9 @@
 prototype/music/*.mp3
 prototype/music/*.m4a
 prototype/music/*.wav
+
+# 本地 AI 协作说明
+AGENTS.md
+node_modules/
+dist/
+.npm-cache/

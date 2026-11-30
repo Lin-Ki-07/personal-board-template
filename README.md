@@ -1,84 +1,87 @@
-# YOUR NAME — Personal Board
+<div align="center">
 
-一个「软木板墙」风格的个人网站原型。首页是一面挂满物件的墙，点拍立得、工牌、信封、便利贴等物件，会进入对应的页面。纯 HTML / CSS / JS，不需要安装依赖，也没有构建步骤。
+# Personal Board · 软木板个人网站
 
-## 怎么打开
+### 把作品、故事和留言，钉在一面可以逛的墙上。
 
-用浏览器打开 [prototype/shell.html](prototype/shell.html)（双击或拖进浏览器）。
+一个可改成自己网站的双语个人主页模板。点开墙上的拍立得、工牌、信封和便利贴，走进不同的页面。
 
-`shell.html` 是外层壳，耳机的音乐在它里面播放，所以切换页面时音乐不会断。直接打开其它页面（比如 `works.html`）会自动转到 `shell.html`。
+[页面与玩法](#页面与玩法) · [本地运行](#本地运行) · [改成你的网站](#改成你的网站) · [当前状态](#当前状态)
 
-首页有三种主题。打开 `shell.html?p=index.html%3Fv%3D2` 这样的地址即可切换到 2 号主题（`v=1`、`v=2`、`v=3`），会记住上次的选择。
+![Vue 3](https://img.shields.io/badge/Vue-3-42b883) ![Vite](https://img.shields.io/badge/Vite-7-646cff) ![License: MIT](https://img.shields.io/badge/License-MIT-d9a441)
 
-## 页面
+</div>
 
-| 页面 | 文件 | 首页入口 |
-| --- | --- | --- |
-| 外层壳（音乐在这里） | `prototype/shell.html` | — |
-| 首页（软木板墙） | `prototype/index.html` | — |
-| 作品档案（列表 / 详情） | `prototype/works.html`、`works.html?id=011` | 拍立得、牛皮纸吊牌 |
-| 关于我 | `prototype/about.html` | 工牌 |
-| 随笔本（目录 / 文章） | `prototype/blog.html`、`blog.html?id=006` | 「最新一篇」便签 |
-| 留言板 | `prototype/guestbook.html` | 便利贴、便利贴本 |
-| 信箱 | `prototype/mailbox.html` | 航空信封 |
+---
 
-所有页面都支持中文 / English 切换（右上角的木牌），选择会记住。
+有些个人网站像一张简历，这个更像一面慢慢贴满东西的软木板。作品藏在拍立得后，关于我挂在工牌上，文章夹在随笔本里；访客还可以留下一张只保存在自己浏览器里的便签。
 
-## 目录结构
+**当前是可浏览的原型，也是正在整理的开源模板。** 六个内容页面已做出，个人资料和大部分作品、文章仍是示例。项目正从原生 HTML / CSS / JS 逐步迁移到 Vue 3 + Vite；目前 Vue 只接管新版入口和外层播放器，内层页面还在使用原来的脚本。
 
-```
-home.html, works.html     最早的静态设计稿（只作参考，网站不用它们）
-shot.sh                   截图脚本（无头 Chrome）
-prototype/                网站本体
-  shell.html              外层壳：装着页面的 iframe，并持有音频播放器
-  *.html                  各页面，只是个壳，内容由 JS 渲染
-  music/                  耳机播放的歌曲（不进仓库，见下文）
-  assets/
-    data.js               所有内容和中英文文案 ← 改内容只改这里
-    common.js / .css      所有页面共用：语言切换、画布缩放、提示条、弹窗等
-    desk.css              桌面页（除首页外）共用的毛毡背景和顶部栏
-    home / works / about / blog / guestbook / mailbox .js / .css
-                          每个页面各自的逻辑和样式
-```
+## 页面与玩法
 
-## 怎么改内容
+| 入口 | 打开后能看到什么 |
+| --- | --- |
+| 拍立得、牛皮纸吊牌 | 作品档案：列表和作品详情 |
+| 工牌 | 关于我：介绍、经历与联系信息 |
+| 「最新一篇」便签 | 随笔本：目录和文章正文 |
+| 便利贴、便利贴本 | 留言板：示例留言与本机留言 |
+| 航空信封 | 信箱：填写邮件内容并打开本机邮件软件 |
 
-内容基本都在 [prototype/assets/data.js](prototype/assets/data.js) 里：
+首页有三种摆放主题。所有内容页都可切换中文与 English，语言选择保存在浏览器里。画面中的时钟、可撕台历和耳机也能互动；耳机需要自行放入可使用的音乐文件。
 
-- **基本信息**：`SITE`（邮箱、更新日期）
-- **作品**：`WORKS`。带 `board` 的会挂在首页墙上；带 `detail` 的有完整详情页，没写的会用占位内容补齐。
-- **关于我**：`ABOUT`
-- **博客**：`BLOG`。第一篇自动显示在首页。正文 `body` 里，普通字符串是段落，`{ h: '…' }` 是小标题，`{ q: '…' }` 是引用。
-- **近期计划**（首页台历）：`PLANS`
-- **示例留言**：`GUEST_NOTES`
-- **信箱的邮票 / 来信主题**：`LETTER_TOPICS`
-- **界面文案**：`I18N`。中文 `zh` 和英文 `en` 两份要一起改。
+## 本地运行
 
-图片目前都是 CSS 画的占位图（`ART`），换成真实图片写成 `art: 'url(img/xxx.jpg) center/cover'`。
-
-## 耳机里的音乐
-
-1. 把音频文件（mp3 / m4a / wav）放进 `prototype/music/`
-2. 在 `data.js` 的 `PLAYLIST` 里加一行：
-   ```js
-   { title: '歌名', artist: '歌手', src: 'music/文件名.mp3' },
-   ```
-
-歌曲文件**不进仓库**（`.gitignore` 已排除），因为大部分歌曲有版权。新拷贝一份仓库时需要自己放歌；找不到文件时页面会提示，不会出错。公开上线前，请换成有授权的音乐。
-
-## 目前的限制
-
-- **留言只存在访客自己的浏览器里**（localStorage），别人看不到。要让留言公开，需要接后端。
-- **信箱寄信**会打开访客电脑上的邮件软件来发送（mailto）。以后换成表单服务时，只需要改 `mailbox.js` 里的 `openMail()`。
-- 页面是一块固定 1600×1000 的画布，按窗口等比缩放，**还没有手机版布局**。
-- 手写字体用的是系统自带字体（华文行楷、Ink Free 等），不同系统上看起来会不一样。
-- 内容（名字、邮箱、文章、经历）都还是占位的。
-
-## 截图
+需要 Node.js 和 npm。在仓库根目录运行：
 
 ```sh
-./shot.sh prototype/about.html about          # 生成 about.png
-./shot.sh prototype/works.html detail id=011  # 第三个参数是地址参数
+npm install
+npm run dev
 ```
 
-脚本里写死了 Windows 上 Chrome 的路径，在别的系统上用需要改第 3 行。生成的 png 不进仓库。
+打开终端显示的本地地址。首次进入会显示启动页，之后默认打开软木板首页。生成静态文件可运行 `npm run build`，结果位于 `dist/`。
+
+原版页面也保留在 [`prototype/`](prototype/) 中；直接用浏览器打开 [`prototype/shell.html`](prototype/shell.html) 即可体验，无需安装依赖。**迁移期间建议以原版入口体验完整页面跳转。** 新版 Vue 入口目前只完成外层架构，旧页面的跳转仍可能回到原版 `shell.html`，跨入口连续播放尚待浏览器验收。
+
+## 改成你的网站
+
+当前页面内容主要集中在 [`prototype/assets/data.js`](prototype/assets/data.js)。建议从这些位置开始：
+
+1. 把 `SITE` 中的邮箱和更新日期换成自己的；同时修改页面标题中的 `YOUR NAME`。
+2. 修改 `ABOUT`、`WORKS`、`BLOG` 和 `PLANS`。带 `board` 的作品会出现在首页；带 `detail` 的作品有完整详情。其余内容目前可能显示示例或占位文本。
+3. 修改 `GUEST_NOTES` 和 `LETTER_TOPICS`，再检查 `I18N` 中的界面文字。新增文案要同时写 `zh` 和 `en`。
+4. 用自己的图片替换 `ART` 中的 CSS 占位图，并逐页检查中英文排版。
+
+音乐文件放到 `prototype/music/`，然后在 `data.js` 的 `PLAYLIST` 中填写文件名。仓库忽略 mp3、m4a 和 wav；当前清单仍引用一首未随仓库提供的示例歌曲，新下载的仓库点击播放会提示文件不存在。公开部署前请只使用你有权使用的音乐，并同步检查 Vue 外层 [`src/App.vue`](src/App.vue) 中暂存的播放清单。
+
+## 代码结构
+
+```text
+index.html                新版 Vue 入口
+src/App.vue               Vue 外层与音乐控制（迁移中）
+vite.config.js            Vite 配置；构建时复制旧页面
+prototype/
+  shell.html              可直接打开的原版入口与播放器
+  *.html                  各内容页入口
+  assets/data.js          示例内容与中英文文案
+  assets/common.js/.css   页面共用逻辑与样式
+  assets/desk.css         内容页共用样式
+  assets/<页面>.js/.css    各页面的交互和布局
+shot.sh                   Windows / Git Bash 截图脚本
+home.html, works.html     早期静态设计稿，不是网站入口
+```
+
+当前网站采用固定 1600×1000 画布，按窗口等比缩放。原版页面通过 `data.js → common.js → 页面脚本` 依次加载；迁移尚未完成时，修改内层页面仍须遵守这个顺序。
+
+## 当前状态
+
+- **已具备**：六个内容页面、三种首页主题、中英文切换、作品和文章详情、浏览器本地留言、邮件软件跳转。
+- **正在迁移**：Vue 3 + Vite 已能构建，新版入口与播放器已写入；首页和其他内容页尚未改成 Vue 组件。
+- **尚未验收**：新版入口的中英文画面、页面点击和切页不断歌，需要实际浏览器回归。
+- **已知限制**：留言仅保存在访客自己的浏览器；信箱使用 `mailto:`；没有单独的手机布局；系统手写字体在不同设备上会有差异；多数个人内容仍是占位。
+
+## 反馈与许可
+
+如果你拿它做自己的网站，欢迎反馈具体的页面、窗口大小和复现步骤。改动页面时，可以先看中文，再切英文检查文字是否挤出画面。
+
+本项目原创代码采用 [MIT License](LICENSE)。仓库内的 three.js 文件保留其[独立的 MIT 许可](prototype/assets/vendor/three.LICENSE.txt)。音乐文件不随仓库提供，其使用权由添加音乐的人自行确认。
