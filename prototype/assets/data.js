@@ -260,7 +260,7 @@ function postOf(p) {
 /* ============ 界面文案 ============ */
 const I18N = {
   zh: {
-    'intro.name': '你的名字', 'intro.ename': 'YOUR NAME',
+    'intro.name': '欢迎来到LK的个人网站模板', 'intro.ename': 'WELCOME TO LK’S PERSONAL WEB TEMPLATE',
     'intro.say': '想到什么，就做下来。', 'intro.hint': '点击或按任意键进入',
     'site.mark': 'YOUR NAME — PERSONAL BOARD · EST. 2026',
     'badge.name': '你的名字', 'badge.ename': 'YOUR NAME', 'badge.aria': '打开关于我',
@@ -327,7 +327,7 @@ const I18N = {
     'contact.h': 'CONTACT · 联系我', 'contact.copy': '点邮箱复制', 'contact.copied': '邮箱已复制 ✓ 等你来信',
   },
   en: {
-    'intro.name': 'YOUR NAME', 'intro.ename': '你的名字',
+    'intro.name': 'Welcome to YOUR NAME’s personal web', 'intro.ename': '欢迎来到你的名字的个人网站',
     'intro.say': 'Whatever comes to mind, make it.', 'intro.hint': 'Click or press any key to enter',
     'site.mark':'YOUR NAME — PERSONAL BOARD · EST. 2026',
     'badge.name': 'YOUR NAME', 'badge.ename': '你的名字', 'badge.aria': 'Open about me',

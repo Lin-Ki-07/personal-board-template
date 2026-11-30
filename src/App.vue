@@ -11,7 +11,7 @@ audio.volume = Math.min(1, Math.max(0, Number(localStorage.getItem('board-volume
 audio.muted = localStorage.getItem('board-muted') === '1';
 
 const params = new URLSearchParams(location.search);
-const target = params.get('p') || (localStorage.getItem('board-intro-seen') === '1' ? 'index.html' : 'intro.html');
+const target = params.get('p') || 'intro.html';
 const allowed = new Set(['intro.html', 'index.html', 'works.html', 'about.html', 'blog.html', 'guestbook.html', 'mailbox.html']);
 const page = allowed.has(target.split('?')[0]) ? target : 'index.html';
 

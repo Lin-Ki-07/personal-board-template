@@ -40,9 +40,8 @@ addEventListener('message', (e) => {
     case 'state': report(); break;
   }
 });
-/* 第一次打开先看启动页，看过之后直接进首页 */
-const introSeen = localStorage.getItem('board-intro-seen') === '1';
-const target = new URLSearchParams(location.search).get('p') || (introSeen ? 'index.html' : 'intro.html');
+/* 正常进入网站时显示欢迎页；指定页面链接仍直达对应页面 */
+const target = new URLSearchParams(location.search).get('p') || 'intro.html';
 const allowed = ['intro.html','index.html','works.html','about.html','blog.html','guestbook.html','mailbox.html'];
 frame.src = allowed.includes(target.split('?')[0]) ? target : 'index.html';
 </script>
