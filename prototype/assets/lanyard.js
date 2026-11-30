@@ -223,6 +223,11 @@ const lanyStepSim = (sim, dt, p, time) => {
       const v = velocities[i].subVectors(nodes[i], previous[i]).divideScalar(h).multiplyScalar(nodeDrag);
       v.multiplyScalar(1 / (1 + p.nodeAir * v.length() * h));
     }
+    /* 卡片中心留在舞台内，旋转时也给四周留出余量 */
+    const edgeX = 800 / LANY.U - Math.hypot(LANY.CARD_W, LANY.CARD_H) / 2;
+    const edgeY = 500 / LANY.U - Math.hypot(LANY.CARD_W, LANY.CARD_H) / 2;
+    body.position.x = lanyClamp(body.position.x, -edgeX, edgeX);
+    body.position.y = lanyClamp(body.position.y, -edgeY, edgeY);
     body.velocity.subVectors(body.position, body.previous).divideScalar(h);
     const dq = lanyScratch.q.copy(body.previousQuaternion).invert().premultiply(body.quaternion);
     body.angular.set(dq.x, dq.y, dq.z).multiplyScalar((2 / h) * (dq.w < 0 ? -1 : 1));

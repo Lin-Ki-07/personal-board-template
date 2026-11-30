@@ -11,3 +11,6 @@ AGENTS.md
 node_modules/
 dist/
 .npm-cache/
+
+# 临时参考仓库
+.react-bits-inspect/
