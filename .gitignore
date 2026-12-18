@@ -12,6 +12,8 @@ node_modules/
 dist/
 .npm-cache/
 docs/
+.env.local
+.env.*.local
 
 # 临时参考仓库
 .react-bits-inspect/

@@ -119,6 +119,7 @@ body.v3 .strap{background:#8f2f22;border-color:#6e2219}
 .notes .date{font-family:var(--mono);font-size:11px;opacity:.6;margin-top:8px}
 .notes .ex{font-family:var(--hand-cn);font-size:16px;line-height:26px;margin-top:15px;color:#4a4038}
 .notes .go{position:absolute;right:16px;bottom:12px;font-family:var(--hand-cn);font-size:18px;color:var(--red)}
+.online-notes :is(.ntitle,.ex){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 
 /* ---------- 航空信封 ---------- */
 .env{width:286px;height:182px;padding:9px;background:repeating-linear-gradient(135deg,#B5462F 0 14px,#f6f0e4 14px 24px,#2E5A88 24px 38px,#f6f0e4 38px 48px)}

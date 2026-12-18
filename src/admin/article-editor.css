@@ -1,0 +1,92 @@
+/* 笔记本和标题 */
+.article-editor { display: grid; gap: 26px; align-items: start; }
+.article-editor--help { grid-template-columns: minmax(0, 1fr) minmax(230px, 288px); }
+.article-editor-state { display: grid; min-height: 260px; place-content: center; justify-items: center; gap: 12px; text-align: center; }
+.editor-paper { --article-button: #fffdf7; --editor-cream: #f7f2e6; overflow: hidden; border-radius: 4px; background: var(--paper); }
+.editor-fields { min-width: 0; margin: 0; padding: 0; border: 0; }
+.editor-title { display: grid; gap: 8px; padding: 20px 24px 22px; }
+.editor-title-top, .editor-modes, .editor-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.editor-title label, .editor-detail-fields label { color: var(--muted); font-size: 13px; font-weight: 700; }
+.editor-title-actions, .editor-switch, .editor-tools, .editor-save-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.editor-title-actions { column-gap: 18px; }
+.editor-title input, .editor-detail-fields :is(input, textarea) { width: 100%; min-width: 0; padding: 9px 14px; border: 1px solid var(--rule); border-radius: 4px; background: var(--field); color: var(--ink); font: inherit; }
+.editor-title input { min-height: 74px; font-size: clamp(18px, 2.4vw, 28px); font-weight: 700; }
+
+/* 编辑模式与 Markdown 工具 */
+.editor-toolbar { padding: 10px 24px; border-block: 1px solid var(--rule); background: var(--editor-cream); }
+.editor-toolbar button, .editor-switch button { min-height: 32px; padding: 4px 12px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--ink); font-size: 13px; font-weight: 700; }
+.editor-title-actions .editor-switch button { min-width: 66px; }
+.editor-title-actions .editor-switch button[aria-pressed="false"] { border-color: var(--rule); background: var(--editor-cream); }
+.editor-switch button[aria-pressed="true"] { border-color: var(--cover); background: var(--cover); color: var(--paper); }
+.editor-toolbar .editor-help-button { border-color: #c9b28e; background: #f5e7be; }
+.editor-tools { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.editor-tools button { min-width: 52px; border-color: var(--rule); background: var(--field); font-size: 12px; font-weight: 400; }
+.editor-toolbar button:hover:not(:disabled):not([aria-pressed="true"]) { border-color: #a98b67; }
+.editor-upload { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-left: 6px; padding-left: 12px; border-left: 1px solid var(--rule); }
+.editor-upload button { border-color: #c9b28e; background: #e9dac1; font-weight: 700; }
+.editor-upload small { color: var(--muted); font-size: 11px; }
+.editor-upload-error { margin-top: 8px; }
+
+/* Markdown 横格纸、书脊和实时预览 */
+.editor-spread { display: grid; grid-template-columns: minmax(0, 1fr); }
+.editor-spread--split { grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); }
+.editor-page-label, .dashboard .editor-page-label { display: flex; align-items: center; min-height: 51px; margin: 0; padding: 0 24px; border-bottom: 1px solid var(--rule); color: #2e5a88; font-size: 13px; font-weight: 700; }
+.editor-source { display: flex; flex-direction: column; min-width: 0; background: var(--editor-cream); }
+.editor-source .editor-page-label { font: 700 12px "Courier New", monospace; letter-spacing: 1.4px; }
+.editor-source textarea { flex: 1; width: 100%; min-height: 368px; display: block; padding: 10px 15px 10px 36px; border: 0; border-radius: 0; background: linear-gradient(90deg, #ede5d6 23px, #b5462f59 23px 24px, transparent 24px), repeating-linear-gradient(transparent 0 24px, #9eb1c43b 24px 25px) 0 10px / 100% 25px; color: var(--ink); font-family: inherit; font-size: 14px; line-height: 25px; resize: none; }
+.editor-source textarea:focus-visible { outline-offset: -2px; }
+.editor-binding { background: repeating-linear-gradient(180deg, transparent 0 21px, #6f726f 21px 28px, transparent 28px 37px) center / 20px 100% no-repeat, linear-gradient(90deg, transparent 12px, #a6968178 12px 14px, transparent 14px), #d9cdba; }
+.editor-preview { min-width: 0; }
+.editor-preview-content { min-height: 368px; max-height: 368px; overflow: auto; overflow-wrap: anywhere; padding: 18px 24px; font-size: 15px; line-height: 1.65; }
+.editor-preview-content :is(p, ul, ol, blockquote, pre, table) { margin-block: 10px 16px; }
+.dashboard .editor-preview-content :is(h1, h2, h3, h4, h5, h6) { margin: 16px 0 8px; font: 400 21px/1.35 Georgia, SimSun, serif; }
+.dashboard .editor-preview-content :is(h1, h2) { font-size: 25px; }
+.dashboard .editor-preview-content > div:first-child > :first-child { margin-top: 0; }
+.editor-preview-content:focus-visible { outline-offset: -2px; }
+.editor-preview-content ul, .editor-preview-content ol { padding-inline-start: 23px; }
+.editor-preview-content blockquote { margin-inline: 0; padding: 8px 13px; border-left: 3px solid #b5462f; border-radius: 2px; background: #eee3cd; }
+.editor-preview-content blockquote > p { margin: 0; }
+.editor-preview-content pre { overflow: auto; padding: 10px 12px; background: var(--editor-cream); }
+.editor-preview-content table { border-collapse: collapse; }
+.editor-preview-content :is(th, td) { padding: 3px 6px; border: 1px solid var(--rule); }
+.editor-preview-content img { max-width: 100%; height: auto; }
+.editor-preview-content a { color: #2e5a88; }
+.editor-preview-empty { color: var(--muted); }
+.editor-preview-error { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+/* 保存、附加字段与语法便签 */
+.editor-details { padding: 10px 24px; border-top: 1px solid var(--rule); }
+.editor-details summary { color: var(--muted); font-size: 13px; cursor: pointer; }
+.editor-detail-fields { display: grid; grid-template-columns: 2fr 1fr minmax(115px, .7fr); gap: 12px; padding-block: 12px 4px; }
+.editor-detail-fields label { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.editor-detail-fields textarea { resize: vertical; }
+.editor-footer { min-height: 75px; padding: 14px 24px; border-top: 1px solid var(--rule); background: var(--editor-cream); }
+.editor-status-messages { flex: 1 1 160px; color: var(--muted); font-size: 13px; }
+.editor-dirty::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 2px 0; border-radius: 50%; background: #b5462f; }
+.editor-save-actions { gap: 12px; }
+.editor-save-actions button { min-width: 112px; min-height: 40px; font-size: 14px; }
+.editor-help { position: relative; margin-top: 28px; padding: 28px 22px 34px; border-radius: 3px; background: #f5e7be; box-shadow: 0 8px 13px #291a0e3d; }
+.editor-help::before { content: ""; position: absolute; top: -6px; left: calc(50% - 51px); width: 102px; height: 23px; transform: rotate(5deg); background: #e8dcbede; box-shadow: 0 2px 3px #291a0e29; pointer-events: none; }
+.editor-help-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; padding-bottom: 13px; border-bottom: 1px solid #b5462f99; }
+.dashboard .editor-help h2 { font-size: 22px; line-height: 30px; }
+.editor-help-heading button { padding: 0 6px; border: 0; background: transparent; color: var(--muted); font-size: 19px; }
+.editor-help dl { display: grid; gap: 9px; margin: 12px 0 17px; }
+.editor-help dt { margin-bottom: 4px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.editor-help dd { margin: 0; padding: 5px 8px; border-radius: 3px; background: #faf2d9; overflow-wrap: anywhere; font-size: 13px; }
+.editor-help > p { padding-top: 12px; border-top: 1px solid #ccb98f; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+@media (max-width: 1050px) {
+  .article-editor--help { grid-template-columns: minmax(0, 1fr); }
+  .editor-help { margin-top: 0; }
+  .editor-help dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .editor-title, .editor-toolbar, .editor-details, .editor-footer { padding-inline: 14px; }
+  .editor-spread--split { grid-template-columns: minmax(0, 1fr); }
+  .editor-binding { display: none; }
+  .editor-spread--split .editor-preview { border-top: 1px solid var(--rule); }
+  .dashboard .editor-page-label, .editor-preview-content { padding-inline: 14px; }
+  .editor-source textarea, .editor-preview-content { min-height: 230px; max-height: 260px; }
+  .editor-detail-fields { grid-template-columns: minmax(0, 1fr); }
+}

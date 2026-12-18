@@ -6,6 +6,8 @@ localStorage.setItem('board-theme', v);
 document.body.classList.add('v' + v);
 
 let torn = false;   // 台历今天这页是否已撕掉
+let latestArticle = onlineArticles ? null : BLOG[0];
+let latestState = onlineArticles ? 'loading' : 'ready';
 
 const BOARD = WORKS.filter((w) => w.board);
 const person = `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="48" r="24" fill="#6d5c48"/><path d="M14 120 C18 86 40 76 60 76 C80 76 102 86 106 120Z" fill="#6d5c48"/></svg>`;
@@ -82,11 +84,17 @@ const T = {
       <div class="pcap">${L(w.board)}<span>${w.board.sub}</span></div></div>`;
   },
   ktag: () => `<div class="obj ktag hot" ${href('works.html')}><b>${t('ktag.b')}</b><span>${t('ktag.s')}</span></div>`,
-  notes: () => `<div class="obj notes hot" ${href('blog.html?id=' + BLOG[0].id)}><div class="sheet s3"></div><div class="sheet s2"></div>
-    <div class="sheet s1"><div class="lbl">${t('blog.lbl')}</div>
-      <div class="ntitle">${L(BLOG[0].board)}</div><div class="date">${BLOG[0].date} · ${t('blog.min', { n: BLOG[0].min })}</div>
-      <div class="ex">${L(BLOG[0].ex)}</div><div class="go">${t('blog.go')}</div></div>
-    <div class="pin" style="left:112px;top:0;--pc:#2E5A88"></div></div>`,
+  notes: () => {
+    const p = latestArticle;
+    const key = latestState === 'loading' ? 'nb.loading' : latestState === 'error' ? 'nb.loadError' : 'nb.noPosts';
+    const subtitle = p?.online ? esc(L(p.lede)) : L(p?.ex);
+    return `<div class="obj notes hot${onlineArticles ? ' online-notes' : ''}" ${href(p ? 'blog.html?id=' + encodeURIComponent(p.id) : 'blog.html')}><div class="sheet s3"></div><div class="sheet s2"></div>
+      <div class="sheet s1"><div class="lbl">${t(p ? 'blog.lbl' : 'nb.kick')}</div>
+        <div class="ntitle">${p ? p.online ? esc(L(p)) : L(p.board) : t(key)}</div>
+        ${p ? `<div class="date">${esc(p.date)} · ${t('blog.min', { n: Number(p.min) })}</div>` : ''}
+        ${subtitle ? `<div class="ex">${subtitle}</div>` : ''}<div class="go">${t('blog.go')}</div></div>
+      <div class="pin" style="left:112px;top:0;--pc:#2E5A88"></div></div>`;
+  },
   env: () => {
     const now = new Date();
     return `<div class="obj env hot" ${href('mailbox.html')}><div class="in"><div class="flapline"></div>
@@ -245,3 +253,22 @@ ACT.howto = () => modal(`<h3>${t('howto.title')}</h3><ul>${t('howto.items').map(
 
 RENDER = render;
 render();
+
+/* 更新随笔便签时保留墙面其他物件和当前焦点。 */
+function refreshLatestArticle() {
+  loadOnlineArticles((data) => {
+    latestState = data.error ? 'error' : 'ready';
+    latestArticle = data.posts?.[0] || null;
+    const previous = stage.querySelector('.notes[data-href]');
+    if (!previous) return;
+    const replacement = $(T.notes());
+    replacement.style.cssText = previous.style.cssText;
+    const focused = previous === document.activeElement;
+    previous.replaceWith(replacement);
+    if (focused) replacement.focus();
+  });
+}
+if (onlineArticles) {
+  refreshLatestArticle();
+  addEventListener('pageshow', e => { if (e.persisted) refreshLatestArticle(); });
+}

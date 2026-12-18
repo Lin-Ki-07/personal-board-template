@@ -103,3 +103,24 @@ body.en .body blockquote{font-size:22px}
 .nav b{font-family:var(--sans);font-size:14px;margin:0 6px;display:inline-block;max-width:250px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
 .nav [data-href]:hover b{color:var(--red)}
 .hint{position:absolute;right:70px;bottom:66px;font-family:var(--hand-cn);font-size:20px;color:#7a6650;transform:rotate(-2deg)}
+
+/* ---------- 联网目录和 Markdown 正文 ---------- */
+.online-filters{max-height:72px;overflow:auto}
+.online-filters .chip,.online-post-info .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.online-latest .lt,.online-entry .et b,.online-entry .ed small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.online-latest .lx{-webkit-line-clamp:2}
+.latest .th img,.online-post-info .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.online-post-info{max-height:678px;overflow:auto;overflow-wrap:anywhere;padding-right:10px}
+.online-post-info .lede{width:auto}
+.online-post-info .photo{position:relative;left:auto;bottom:auto;margin:26px 0 20px 6px}
+.online-crumbs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline:160px}
+.online-state-actions{display:flex;justify-content:center;gap:8px;margin-top:24px}
+.online-body{overflow-wrap:anywhere;line-height:var(--line)}
+.online-body :is(h1,h2,h3,h4,h5,h6){font:700 23px/var(--line) var(--serif);margin-bottom:var(--line)}
+.online-body :is(ul,ol){padding-inline-start:24px;margin-bottom:var(--line)}
+.online-body pre,.online-body table{overflow:auto;max-width:100%;margin-bottom:var(--line)}
+.online-body pre{padding:0 12px;background:#efe8d8}
+.online-body table{display:block;border-collapse:collapse}
+.online-body :is(td,th){padding:0 8px;border:1px solid var(--rule)}
+.online-body img{display:block;max-width:100%;height:auto;margin-block:var(--line)}
+.online-body a{color:var(--blue);text-decoration:underline}

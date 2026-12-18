@@ -1,0 +1,46 @@
+/* 控制台页眉与封皮 */
+.dashboard { width: min(100%, 1440px); margin-inline: auto; padding: 36px 48px 56px; }
+.dashboard-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+.dashboard-header h1 { font-size: 28px; line-height: 38px; }
+.dashboard-account { display: grid; gap: 8px; padding-top: 10px; }
+.dashboard-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.dashboard-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 110px; min-height: 38px; padding: 6px 12px; border: 1px solid #a98b67; border-radius: 5px; background: #ead8b8; color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; }
+.dashboard-button:hover:not(:disabled) { background: var(--field); }
+.dashboard-back { min-width: 150px; }
+.dashboard--articles { padding-top: 39px; }
+.dashboard--articles .dashboard-header { margin-bottom: 27px; }
+.dashboard-cover { padding: 7px; border-radius: 9px; background: var(--cover); box-shadow: 0 10px 20px #291a0e4d; }
+.dashboard-paper { padding: 22px 28px 64px; border-radius: 4px; background: var(--paper); }
+.dashboard-intro { padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.dashboard h2, .dashboard h3 { margin: 0; font-size: 30px; line-height: 44px; }
+.dashboard-intro p, .dashboard-description { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.dashboard-intro p { margin-top: 3px; min-height: 28px; padding-block: 3px; }
+
+/* 分区卡片与接入状态 */
+.dashboard-modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 27px 16px; margin: 23px 0 0; padding: 0; list-style: none; }
+.dashboard-module { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 220px; padding: 28px 22px 23px; border-radius: 5px; background: var(--card); box-shadow: 0 4px 10px #291a0e24; }
+.dashboard-module::before { content: ""; position: absolute; top: -4px; left: calc(50% - 52px); width: 104px; height: 23px; border-radius: 2px; background: #e8dcbee3; box-shadow: 0 2px 3px #291a0e21; transform: rotate(5deg); pointer-events: none; }
+.dashboard-module--articles { --card: #dce5e8; --label: var(--cover); }
+.dashboard-module--works { --card: #f1debb; --label: #6a492a; }
+.dashboard-module--about { --card: #f0dfd4; --label: #963e2c; }
+.dashboard-module--plans { --card: #e7e9da; --label: #435441; }
+.dashboard-module--settings { --card: #eae0ed; --label: #5a465f; }
+.dashboard-label { margin-bottom: 7px; color: var(--label); font-size: 12px; font-weight: 700; line-height: 22px; }
+.dashboard-description { margin-top: 11px; min-height: 48px; padding: 3px 0 13px; }
+.dashboard-card-action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 140px; min-height: 37px; margin-top: auto; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 5px; background: var(--field); color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; }
+.dashboard-card-action[href]:hover { background: var(--paper); border-color: var(--muted); }
+.dashboard-pending { color: var(--muted); }
+
+@media (max-width: 1000px) {
+  .dashboard { padding-inline: 28px; }
+  .dashboard-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .dashboard, .dashboard--articles { padding: 24px 14px 32px; }
+  .dashboard-account { padding-top: 0; }
+  .dashboard-paper { padding: 20px 16px 26px; }
+  .dashboard-modules { grid-template-columns: minmax(0, 1fr); }
+  .dashboard h2, .dashboard h3 { font-size: 25px; line-height: 1.45; }
+  .dashboard-module { min-height: 196px; padding: 24px 16px 18px; }
+}
